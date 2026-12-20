@@ -2,7 +2,7 @@
 
 [Open AquaPulse](https://youssef2388.github.io/AquaPulse/) · [Fast 3D](https://youssef2388.github.io/AquaPulse/?renderer=fast) · [Original 3D](https://youssef2388.github.io/AquaPulse/?renderer=original)
 
-Phones start in Fast 3D with a baked lab environment, lightweight tank geometry, animated water and the original fish simulation. Desktop browsers generally start with Original 3D. Graphics → 3D scene lets you switch and restart the simulation. The scene is independent of High, Medium, Low and Auto.
+Phones start in Fast 3D with a 3D conservatory, simplified original aerator, probes, plants and cabinet, animated water and the original fish simulation. [Lite 3D](https://youssef2388.github.io/AquaPulse/?renderer=lite) keeps the previous mobile scene with a baked background for slower devices. Desktop browsers generally start with Original 3D. Graphics → 3D scene lets you switch and restart the simulation. The scene is independent of High, Medium, Low and Auto.
 
 Interactive tilapia pond simulation and water-quality dashboard. The default view is **Live 3D**. Select **Overview** to edit readings and inspect forecasts. Both views share simulation state in the current tab.
 

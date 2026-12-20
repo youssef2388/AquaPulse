@@ -3,10 +3,11 @@ const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),html=do
 const preferred=new URLSearchParams(location.search).get('renderer');
 let selected=preferred;
 try{selected=selected||localStorage.getItem('aq.renderer')}catch{}
-window.aqMobile=selected==='fast'||(selected!=='original'&&(mobile.matches||navigator.maxTouchPoints>1||matchMedia('(pointer:coarse)').matches));
-if(location.hash!=='#overview'&&window.aqMobile){for(const href of ["assets/chunk-T4JHROZJ.js","assets/mobile-HLLF4VP4.js"]){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}}const engine=$('#renderer');
-engine.value=window.aqMobile?'fast':'original';
-engine.onchange=()=>$('#reload').hidden=engine.value===(window.aqMobile?'fast':'original');
+window.aqLite=selected==='lite';
+window.aqMobile=window.aqLite||selected==='fast'||(selected!=='original'&&(mobile.matches||navigator.maxTouchPoints>1||matchMedia('(pointer:coarse)').matches));
+if(location.hash!=='#overview'&&window.aqMobile){for(const href of ["assets/chunk-T4JHROZJ.js","assets/mobile-SKSIO2PH.js"]){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}}const engine=$('#renderer');
+engine.value=window.aqLite?'lite':window.aqMobile?'fast':'original';
+engine.onchange=()=>$('#reload').hidden=engine.value===(window.aqLite?'lite':window.aqMobile?'fast':'original');
 $('#reload').onclick=()=>{try{localStorage.setItem('aq.renderer',engine.value)}catch{}
 const url=new URL(location.href);url.searchParams.set('renderer',engine.value);url.hash='live';location.assign(url.href)};
 let ready=false,mode='high',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false;
