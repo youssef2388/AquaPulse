@@ -1,9 +1,13 @@
 # AquaPulse
 
+[Open AquaPulse](https://youssef2388.github.io/AquaPulse/) · [Fast 3D](https://youssef2388.github.io/AquaPulse/?renderer=fast) · [Original 3D](https://youssef2388.github.io/AquaPulse/?renderer=original)
+
+Phones start in Fast 3D with a baked lab environment, lightweight tank geometry, animated water and the original fish simulation. Desktop browsers generally start with Original 3D. Graphics → 3D scene lets you switch and restart the simulation. The scene is independent of High, Medium, Low and Auto.
+
 Interactive tilapia pond simulation and water-quality dashboard. The default view is **Live 3D**. Select **Overview** to edit readings and inspect forecasts. Both views share simulation state in the current tab.
 
 Download **AquaPulse.html** and open it in a modern browser, or serve this folder over HTTP and open **index.html**. WebGL 2 is required for the pond. The dashboard works without WebGL. No installation, backend or API key is required. Open `#overview` directly to skip the 3D download. The standalone file is a separate offline option and is never fetched by the website.
 
 The fish button opens Nabda, a local Arabic and English guide. Graphics start on High. A sustained low frame rate can trigger a suggestion. Manual quality stays fixed. Select Auto to allow gradual changes when frame rate stays low or recovers. Fullscreen depends on browser support.
 
-This is a simulation. Predictions use the bundled project models. No sensor records are sent to a server. Keep the files private if the models must stay private.
+This is a simulation. Predictions use the bundled project models. No sensor records are sent to a server.

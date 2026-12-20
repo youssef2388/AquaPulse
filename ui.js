@@ -1,5 +1,14 @@
 (()=>{
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),html=document.documentElement,ds=html.dataset,settings=$('#settings'),chat=$('#chat'),notice=$('#notice'),mobile=matchMedia('(max-width:950px), (max-height:540px)');
+const preferred=new URLSearchParams(location.search).get('renderer');
+let selected=preferred;
+try{selected=selected||localStorage.getItem('aq.renderer')}catch{}
+window.aqMobile=selected==='fast'||(selected!=='original'&&(mobile.matches||navigator.maxTouchPoints>1||matchMedia('(pointer:coarse)').matches));
+if(location.hash!=='#overview'&&window.aqMobile){for(const href of ["assets/chunk-T4JHROZJ.js","assets/mobile-HLLF4VP4.js"]){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}}const engine=$('#renderer');
+engine.value=window.aqMobile?'fast':'original';
+engine.onchange=()=>$('#reload').hidden=engine.value===(window.aqMobile?'fast':'original');
+$('#reload').onclick=()=>{try{localStorage.setItem('aq.renderer',engine.value)}catch{}
+const url=new URL(location.href);url.searchParams.set('renderer',engine.value);url.hash='live';location.assign(url.href)};
 let ready=false,mode='high',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false;
 const levels=['high','medium','low'];
 function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+3200}
@@ -27,9 +36,9 @@ window.pondFrame=now=>{
  fps=Math.round(1000*frames/(now-start));start=now;frames=0;status();
  slow=fps<25?slow+1:0;fast=fps>49?fast+1:0;
  const i=levels.indexOf(ds.quality);
- if(slow>=3&&i<2){
-  if(mode==='auto')quality(levels[i+1]);
-  else if(!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. Try a lighter setting.',true)}
+ if(slow>=3&&(i<2||!window.aqMobile)){
+  if(mode==='auto'&&i<2)quality(levels[i+1]);
+  else if(!warned&&!settings.open){warned=true;notify('Running at '+fps+(window.aqMobile?' FPS. Try a lighter setting.':' FPS. Try Fast 3D.'),true)}
  }else if(mode==='auto'&&fast>=6&&i>0)quality(levels[i-1]);
 };
 document.addEventListener('visibilitychange',resetSample);window.addEventListener('resize',resetSample);
