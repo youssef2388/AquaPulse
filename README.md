@@ -6,6 +6,16 @@
 
 Can a model flag risk in a tilapia pond three hours in advance? Our AI course project used 4,383 hourly observations of water temperature, dissolved oxygen, pH and turbidity. The 3D simulation lets you explore what the readings mean. Open **AI Lab** and compare 28.0°C and 28.1°C with the other readings fixed.
 
+### From water readings to the 3D pond
+
+Three models answer different questions about the pond. Is it at risk now? What is the estimated survival rate? Could conditions become risky in three hours?
+
+[![AquaPulse architecture showing the three models, saved predictions, scenario matching and the two pond views](media/architecture.png)](media/architecture.png)
+
+The left side shows how we evaluated the models offline. On the right, the browser uses saved predictions for matching scenarios and estimates other results from nearby examples. The trained models stay out of the demo.
+
+<sub>Diagram created with [Archify](https://github.com/tt-a1i/archify). Click the image to enlarge.</sub>
+
 ### Evaluation on the project dataset
 
 | Task | Model | Held-out results |
