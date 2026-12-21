@@ -9,9 +9,9 @@
 <meta property="og:title" content="AquaPulse · AI for tilapia ponds">
 <meta property="og:description" content="Explore three machine learning models for pond health, survival and early warning in an interactive 3D simulation.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://youssef2388.github.io/AquaPulse/">
-<meta property="og:image" content="https://youssef2388.github.io/AquaPulse/media/ai-cover.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AquaPulse 3D tilapia pond in a glass laboratory">
+<meta property="og:image" content="https://youssef2388.github.io/AquaPulse/media/aquapulse-presentation.png">
+<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="AquaPulse presentation cover with the tilapia pond, project team and supervisors">
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <header id="bar">
@@ -67,11 +67,10 @@
 <summary>Model evaluation</summary>
 <div class="lab-stats"><span><b>4,383</b>hourly readings</span><span><b>80 / 20</b>train / test</span><span><b>4</b>water sensors</span></div>
 <p>We excluded columns that revealed the target and compared four classifiers. All four matched the current status labels on this split.</p>
-<p><b>Current status</b> · The decision tree classified 877 of 877 test readings correctly.</p>
-<p><b>Survival</b> · The random forest regressor had a mean absolute error of 0.0014 percentage points against the dataset labels.</p>
-<p><b>3-hour forecast</b> · We added hourly changes in temperature, oxygen and pH, and used the risk label three hours later.</p>
-<table aria-label="Three-hour forecast confusion matrix"><thead><tr><th>Actual ↓</th><th>Flagged</th><th>No alert</th></tr></thead><tbody><tr><th>At risk</th><td>141</td><td>0</td></tr><tr><th>Stable</th><td>1</td><td>734</td></tr></tbody></table>
-<p>Across 876 test hours, the model missed no at-risk cases and raised one false alarm.</p>
+<p><b>Model 1 · Current pond status</b><br>The decision tree classified 877 of 877 test readings correctly (100% accuracy). This is the confusion matrix shown in the presentation’s validation slide.</p>
+<table aria-label="Model 1, current pond status, 877 test readings"><thead><tr><th scope="col">Actual ↓</th><th scope="col">At risk</th><th scope="col">Stable</th></tr></thead><tbody><tr><th scope="row">At risk</th><td>141</td><td>0</td></tr><tr><th scope="row">Stable</th><td>0</td><td>736</td></tr></tbody></table>
+<p><b>Model 2 · Survival estimate</b><br>The random forest regressor achieved R² = 0.99988 and a mean absolute error of 0.0014 percentage points against the dataset labels.</p>
+<p><b>Model 3 · Risk three hours ahead</b><br>The random forest classifier used hourly changes in temperature, oxygen and pH alongside current readings. It correctly classified 875 of 876 test hours (<b>99.89% accuracy</b>) and detected all 141 at-risk cases (<b>100% recall</b>).</p>
 <aside>The final fifth of the time series had no at-risk cases, so we used a stratified random split for classification. Nearby hours can be similar. Performance on new ponds and future seasons remains untested.</aside>
 </details>
 </section>

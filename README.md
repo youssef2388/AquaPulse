@@ -2,7 +2,7 @@
 
 [**Explore AI Lab**](https://youssef2388.github.io/AquaPulse/#ai) · [**Open Live 3D**](https://youssef2388.github.io/AquaPulse/#live) · [**Explore the dashboard**](https://youssef2388.github.io/AquaPulse/#overview)
 
-[![AquaPulse interactive tilapia pond](media/ai-cover.jpg)](https://youssef2388.github.io/AquaPulse/#live)
+[![AquaPulse presentation cover with the project team and supervisors](media/aquapulse-presentation.png)](https://youssef2388.github.io/AquaPulse/#live)
 
 Can a model flag risk in a tilapia pond three hours in advance? Our AI course project used 4,383 hourly observations of water temperature, dissolved oxygen, pH and turbidity. The 3D simulation lets you explore what the readings mean. Open **AI Lab** and compare 28.0°C and 28.1°C with the other readings fixed.
 
@@ -10,9 +10,9 @@ Can a model flag risk in a tilapia pond three hours in advance? Our AI course pr
 
 | Task | Model | Held-out results |
 | --- | --- | --- |
-| Current pond status | Decision tree classifier | 877 of 877 correct |
-| Estimated survival | Random forest regressor | Mean absolute error of 0.0014 percentage points |
-| Risk three hours ahead | Random forest classifier | 141 of 141 at-risk cases flagged, 1 false alarm in 735 stable cases |
+| 1 · Current pond status | Decision tree classifier | 100% accuracy on 877 readings (141 at risk and 736 stable) |
+| 2 · Estimated survival | Random forest regressor | R² = 0.99988, mean absolute error of 0.0014 percentage points |
+| 3 · Risk three hours ahead | Random forest classifier | 99.89% accuracy (875/876), 100% at-risk recall (141/141) |
 
 We excluded target-revealing columns and compared four classifiers for current status. For the forecast, we added hourly changes and aligned each example with the label three hours later. We used 80/20 random splits, stratified for classification, because the last fifth of the time series contained no at-risk examples. Nearby readings may be similar. These scores describe the split we tested. Performance on future seasons and new farms still needs field validation.
 
