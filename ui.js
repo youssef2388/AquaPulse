@@ -1,33 +1,34 @@
 (()=>{
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),html=document.documentElement,ds=html.dataset,settings=$('#settings'),chat=$('#chat'),notice=$('#notice'),mobile=matchMedia('(max-width:950px), (max-height:540px)');
+const steps=['original high','original medium','fast high','fast medium','fast low','lite medium','lite low'].map(s=>s.split(' '));
+if(location.hash!=='#overview'&&window.aqMobile){for(const href of ["assets/chunk-T4JHROZJ.js","assets/mobile-6XPEAKDV.js"]){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}}const engine=$('#detail'),auto=$('#auto'),tour=$('#cinema');
+let ready=false,mode='manual',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false,idx=2,timer,lastDown=0,ceiling=0;
+try{let v=localStorage.getItem('aq.step4');if(v!==null&&steps[v])idx=+v;if(localStorage.getItem('aq.auto4')==='1')mode='auto'}catch{}
 const preferred=new URLSearchParams(location.search).get('renderer');
-let selected=preferred;
-try{selected=selected||localStorage.getItem('aq.renderer')}catch{}
-window.aqLite=selected==='lite';
-window.aqMobile=window.aqLite||selected==='fast'||(selected!=='original'&&(mobile.matches||navigator.maxTouchPoints>1||matchMedia('(pointer:coarse)').matches));
-if(location.hash!=='#overview'&&window.aqMobile){for(const href of ["assets/chunk-T4JHROZJ.js","assets/mobile-SKSIO2PH.js"]){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}}const engine=$('#renderer');
-engine.value=window.aqLite?'lite':window.aqMobile?'fast':'original';
-engine.onchange=()=>$('#reload').hidden=engine.value===(window.aqLite?'lite':window.aqMobile?'fast':'original');
-$('#reload').onclick=()=>{try{localStorage.setItem('aq.renderer',engine.value)}catch{}
-const url=new URL(location.href);url.searchParams.set('renderer',engine.value);url.hash='live';location.assign(url.href)};
-let ready=false,mode='high',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false;
-const levels=['high','medium','low'];
-function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+3200}
+if(['original','fast','lite'].includes(preferred)){idx=steps.findIndex(x=>x[0]===preferred);mode='manual'}
+function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+850}
 function status(){
- $('#stats').textContent=(ds.view==='live'&&fps?fps+' FPS':ready?'Sampling in Live 3D':'Waiting for Live 3D')+'  ·  '+ds.quality.toUpperCase();
+ $('#stats').textContent=ds.view!=='live'?'FPS in Live 3D':!ready?'Loading…':fps?fps+' FPS':'Measuring FPS…';
 }
-function quality(q){
- ds.quality=q;window.dispatchEvent(new Event('aq:quality'));resetSample();status();
+function show(i){
+ const [scene,q]=steps[i],label=scene[0].toUpperCase()+scene.slice(1)+' 3D · '+q[0].toUpperCase()+q.slice(1);
+ engine.value=i;engine.setAttribute('aria-valuetext',label);$('#preset').textContent=label;auto.setAttribute('aria-pressed',mode==='auto');
 }
-function choose(q){
- mode=q;notice.hidden=true;
- try{localStorage.setItem('aq.quality',mode)}catch{}
- all('#levels button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===q)));
- $('#explain').textContent=q==='auto'?'Auto adjusts rendering gradually when performance changes. It starts on High.':q==='high'?'Full detail and effects. Quality stays fixed until you change it.':q==='medium'?'Lower resolution with water lighting retained. Quality stays fixed.':'Lightest rendering with fewer effects. Quality stays fixed.';
- quality(q==='auto'?'high':q);
+function apply(i,save=true){
+ clearTimeout(timer);const before=window.aqEngine;idx=i;show(i);
+ const [scene,q]=steps[i];window.aqEngine=scene;window.aqLite=scene==='lite';window.aqMobile=scene!=='original';
+ ds.quality=q;notice.hidden=true;
+ if(save)try{localStorage.setItem('aq.step4',i);localStorage.setItem('aq.auto4',mode==='auto'?'1':'0')}catch{}
+ if(before&&before!==scene){ready=false;sheet();document.body.classList.remove('ready');$('#loading span').textContent='Preparing '+scene+' 3D…';$('#loading div').hidden=true;window.swapScene?.()}
+ else if(before)window.dispatchEvent(new Event('aq:quality'));
+ resetSample();status();
 }
-try{const saved=localStorage.getItem('aq.quality');if([...levels,'auto'].includes(saved))mode=saved}catch{}
-choose(mode);all('#levels button').forEach(b=>b.onclick=()=>choose(b.textContent.toLowerCase()));
+engine.oninput=()=>{clearTimeout(timer);mode='manual';show(+engine.value)};
+engine.onchange=()=>{clearTimeout(timer);timer=setTimeout(()=>apply(+engine.value),160)};
+auto.onclick=()=>{mode=mode==='auto'?'manual':'auto';ceiling=0;lastDown=0;apply(+engine.value)};
+tour.onclick=()=>{sheet();const a=window.__AQUAPULSE__;a?.toggleTour();tour.setAttribute('aria-pressed',!!a?.getState().cameraTour)};
+apply(idx,false);
+
 function notify(message,action=false){notice.hidden=false;$('#notice span').textContent=message;$('#adjust').hidden=!action}
 $('#notice button:last-child').onclick=()=>notice.hidden=true;
 window.pondFrame=now=>{
@@ -36,19 +37,20 @@ window.pondFrame=now=>{
  frames++;if(now-start<2200)return;
  fps=Math.round(1000*frames/(now-start));start=now;frames=0;status();
  slow=fps<25?slow+1:0;fast=fps>49?fast+1:0;
- const i=levels.indexOf(ds.quality);
- if(slow>=3&&(i<2||!window.aqMobile)){
-  if(mode==='auto'&&i<2)quality(levels[i+1]);
-  else if(!warned&&!settings.open){warned=true;notify('Running at '+fps+(window.aqMobile?' FPS. Try a lighter setting.':' FPS. Try Fast 3D.'),true)}
- }else if(mode==='auto'&&fast>=6&&i>0)quality(levels[i-1]);
+ tour.setAttribute('aria-pressed',!!window.__AQUAPULSE__?.getState().cameraTour);
+ if(mode==='auto'){
+ if(slow>=2&&idx<6){ceiling=idx+1;lastDown=now;apply(idx+1)}
+ else if(fast>=6&&idx>0&&(!lastDown||idx>ceiling||now-lastDown>90000))apply(idx-1);
+ }else if(slow>=3&&idx<6&&!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. Slide right for speed.',true)}
+
 };
 document.addEventListener('visibilitychange',resetSample);window.addEventListener('resize',resetSample);
 function sheet(next=''){
  ds.sheet=next;window.__AQUAPULSE__?.setRightTab(next==='world'?'world':next||'controls');
- all('#mobile button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.open===next)));
+ all('#mobile [data-open]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.open===next)));
 }
 mobile.addEventListener('change',()=>sheet());
-all('#mobile button').forEach(b=>b.onclick=()=>sheet(ds.sheet===b.dataset.open?'':b.dataset.open));
+all('#mobile [data-open]').forEach(b=>b.onclick=()=>sheet(ds.sheet===b.dataset.open?'':b.dataset.open));
 document.addEventListener('pointerdown',e=>{if(ds.sheet&&!e.target.closest('.panel-dock,#mobile'))sheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sheet()});
 function view(){
@@ -58,11 +60,11 @@ function view(){
  sheet();notice.hidden=true;resetSample();status();
 }
 view();addEventListener('hashchange',view);
-window.pondReady=()=>{ready=true;document.body.classList.add('ready');resetSample();
+window.pondReady=()=>{ready=true;status();document.body.classList.add('ready');resetSample();
  const world=$('.world-drawer');
- $('.twin-stage').addEventListener('click',e=>{if(mobile.matches&&e.target.closest('.cam-pad-btn,.cam-action,.world-probe-btn')){window.__AQUAPULSE__?.setRightTab('controls');sheet()}});
+ if(!window.aqStageListener){window.aqStageListener=true;$('.twin-stage').addEventListener('click',e=>{if(mobile.matches&&e.target.closest('.cam-pad-btn,.cam-action,.world-probe-btn')){window.__AQUAPULSE__?.setRightTab('controls');sheet()}});}
  if(world)new MutationObserver(()=>{if(mobile.matches&&world.hidden&&ds.sheet==='world')sheet()}).observe(world,{attributes:true,attributeFilter:['hidden']});
- $('.twin-viewport canvas')?.addEventListener('webglcontextlost',()=>{ready=false;document.body.classList.remove('ready');window.pondError(Error('Graphics interrupted'))});
+ $('.twin-viewport canvas')?.addEventListener('webglcontextlost',e=>{if(!e.target.isConnected)return;ready=false;document.body.classList.remove('ready');window.pondError(Error('Graphics interrupted'))});
 };
 window.pondError=err=>{console.error(err);$('#loading span').textContent=document.body.classList.contains('started')?'3D unavailable. Check WebGL 2 or try Low in Graphics, then retry.':'Could not load the model. Check your connection and retry.';$('#loading div').hidden=false};
 $('#graphics').onclick=$('#adjust').onclick=()=>{notice.hidden=true;status();settings.showModal()};
@@ -73,12 +75,46 @@ function fs(){const on=!!(document.fullscreenElement||document.webkitFullscreenE
 document.addEventListener('fullscreenchange',fs);document.addEventListener('webkitfullscreenchange',fs);
 full.onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);
  else await(html.requestFullscreen||html.webkitRequestFullscreen).call(html);fs()}catch{notify('Fullscreen unavailable. On iPhone, use Share → Add to Home Screen.')}};
-let ar=true;
+fs();
+document.addEventListener('click',e=>{
+ if(!e.isTrusted||e.target.closest('#full')||ds.view!=='live'||document.fullscreenElement||document.webkitFullscreenElement)return;
+ try{(html.requestFullscreen||html.webkitRequestFullscreen)?.call(html)?.catch(()=>{})}catch{}
+},{capture:true,once:true});
+const fish=$('#nabda'),icon=fish.querySelector('svg'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let drag,ignoreTap=0,offsetX=0,offsetY=0;
+function swim(flip){
+ if(motion.matches)return;
+ icon.getAnimations().forEach(a=>a.cancel());
+ icon.animate(flip?['rotate(0deg)','translateY(9px) rotate(160deg)','rotate(360deg)'].map(transform=>({transform})):[{transform:'rotate(-12deg)'},{transform:'translateY(-5px) rotate(12deg)'},{transform:'none'}],{duration:flip?610:420,easing:'ease-in-out'});
+}
+fish.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ fish.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY,box:fish.getBoundingClientRect()};
+};
+fish.onpointermove=e=>{
+ const a=drag;if(!a||a.id!==e.pointerId)return;
+ const dx=e.clientX-a.x,dy=e.clientY-a.y;
+ if(!a.moved&&Math.hypot(dx,dy)<6)return;
+ a.moved=true;fish.classList.add('drag');
+ offsetX=a.ox+Math.max(2-a.box.left,Math.min(innerWidth-2-a.box.right,dx));
+ offsetY=a.oy+Math.max(2-a.box.top,Math.min(innerHeight-2-a.box.bottom,dy));
+ fish.style.translate=offsetX+'px '+offsetY+'px';
+};
+fish.onlostpointercapture=fish.onpointerup=fish.onpointercancel=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(drag.moved){ignoreTap=performance.now()+350;swim(true)}
+ drag=null;fish.classList.remove('drag');
+};
+fish.onpointerenter=()=>{if(!drag)swim(false)};
+addEventListener('resize',()=>{if(!drag){offsetX=offsetY=0;fish.style.translate='none'}});
+addEventListener('keydown',e=>{if(e.code==='KeyV'||e.key==='Escape')requestAnimationFrame(()=>tour.setAttribute('aria-pressed',!!pond()?.cameraTour))});
+
+let ar=false;
 const lang=(a,b)=>ar?a:b;
 const pond=()=>window.__AQUAPULSE__?.getState();
 function answer(q){
  const live=pond(),s=live?.sensors||window.readPond?.(),o=s?.dissolved_oxygen??s?.dissolvedOxygen;
- if(/graphics|performance|fps|جرافي|بط[يء]|تقطيع|أداء|اداء/i.test(q))return lang('افتح إعدادات الرسوم من أعلى الشاشة. High لأعلى جودة، وAuto بيغيّرها حسب الأداء لو اخترته.','Open Graphics in the top bar. High keeps full detail. Auto adapts only if selected.');
+ if(/graphics|performance|fps|جرافي|بط[يء]|تقطيع|أداء|اداء/i.test(q))return lang('افتح إعدادات الرسوم من أعلى الشاشة. اسحب شمال لتفاصيل أعلى ويمين لأداء أسرع، وAuto بيغيّرها حسب الأداء لو اخترته.','Open Graphics in the top bar. Slide left for more detail, right for speed. Auto adapts to your frame rate.');
  if(/camera|world|view|كامير|عالم|تصوير|ليل|نهار/i.test(q))return lang('من Live 3D افتح World على الموبايل أو الترس في Pond Controls على الكمبيوتر. اختار الكاميرا أو غيّر وقت اليوم.','In Live 3D open World on mobile or the gear in Pond Controls on desktop to change the view or time of day.');
  if(/pid|تحكم|استرجاع|عد[ّل]|غيّر|تعديل|controls|reset|change/i.test(q))return lang('في Live 3D افتح Controls وحرّك مؤشرات المياه. جرّب Critical، وبعدها PID لمتابعة التعافي، أو Reset للرجوع للبداية.','Open Controls in Live 3D to adjust the water. Try Critical, then PID to watch recovery or Reset to start over.');
  if(/dashboard|overview|توقع|داش|لوحة|رسم|trend/i.test(q))return lang('افتح Overview عشان تشوف التوقع بعد ٣ ساعات، نسبة البقاء وسجل القراءات. تعديلك للمياه بينتقل معاك بين الصفحتين.','Overview shows the three-hour forecast, survival and reading history. Water settings carry across both views.');
@@ -98,6 +134,6 @@ function language(){
 }
 language();$('#lang').onclick=()=>{ar=!ar;language()};
 $('#chat form').onsubmit=e=>{e.preventDefault();const input=$('#chat input');if(input.value.trim())ask(input.value.trim());input.value=''};
-$('#nabda').onclick=()=>{chat.showModal();$('#answers').scrollTop=$('#answers').scrollHeight};
+$('#nabda').onclick=()=>{if(performance.now()<ignoreTap)return;chat.showModal();$('#answers').scrollTop=$('#answers').scrollHeight};
 window.addEventListener('aquapulse:fused-telemetry',()=>{const h=pond()?.fused.healthStatus;if(h&&$('#health').textContent!==h)$('#health').textContent=h});
 })();
