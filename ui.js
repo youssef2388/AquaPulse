@@ -10,9 +10,11 @@ function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+850}
 function status(){
  $('#stats').textContent=ds.view!=='live'?'FPS in Live 3D':!ready?'Loading…':fps?fps+' FPS':'Measuring FPS…';
 }
+// Saved presets run from highest to lowest. The slider increases from left to right.
+const sliderIndex=()=>steps.length-1-engine.valueAsNumber;
 function show(i){
  const [scene,q]=steps[i],label=scene[0].toUpperCase()+scene.slice(1)+' 3D · '+q[0].toUpperCase()+q.slice(1);
- engine.value=i;engine.setAttribute('aria-valuetext',label);$('#preset').textContent=label;auto.setAttribute('aria-pressed',mode==='auto');
+ engine.value=steps.length-1-i;engine.setAttribute('aria-valuetext',label);$('#preset').textContent=label;auto.setAttribute('aria-pressed',mode==='auto');
 }
 function apply(i,save=true){
  clearTimeout(timer);const before=window.aqEngine;idx=i;show(i);
@@ -23,9 +25,9 @@ function apply(i,save=true){
  else if(before)window.dispatchEvent(new Event('aq:quality'));
  resetSample();status();
 }
-engine.oninput=()=>{clearTimeout(timer);mode='manual';show(+engine.value)};
-engine.onchange=()=>{clearTimeout(timer);timer=setTimeout(()=>apply(+engine.value),160)};
-auto.onclick=()=>{mode=mode==='auto'?'manual':'auto';ceiling=0;lastDown=0;apply(+engine.value)};
+engine.oninput=()=>{clearTimeout(timer);mode='manual';show(sliderIndex())};
+engine.onchange=()=>{clearTimeout(timer);timer=setTimeout(()=>apply(sliderIndex()),160)};
+auto.onclick=()=>{mode=mode==='auto'?'manual':'auto';ceiling=0;lastDown=0;apply(sliderIndex())};
 tour.onclick=()=>{sheet();const a=window.__AQUAPULSE__;a?.toggleTour();tour.setAttribute('aria-pressed',!!a?.getState().cameraTour)};
 apply(idx,false);
 
@@ -41,7 +43,7 @@ window.pondFrame=now=>{
  if(mode==='auto'){
  if(slow>=2&&idx<6){ceiling=idx+1;lastDown=now;apply(idx+1)}
  else if(fast>=6&&idx>0&&(!lastDown||idx>ceiling||now-lastDown>90000))apply(idx-1);
- }else if(slow>=3&&idx<6&&!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. Slide right for speed.',true)}
+ }else if(slow>=3&&idx<6&&!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. Slide left for speed.',true)}
 
 };
 document.addEventListener('visibilitychange',resetSample);window.addEventListener('resize',resetSample);
@@ -114,7 +116,7 @@ const lang=(a,b)=>ar?a:b;
 const pond=()=>window.__AQUAPULSE__?.getState();
 function answer(q){
  const live=pond(),s=live?.sensors||window.readPond?.(),o=s?.dissolved_oxygen??s?.dissolvedOxygen;
- if(/graphics|performance|fps|جرافي|بط[يء]|تقطيع|أداء|اداء/i.test(q))return lang('افتح إعدادات الرسوم من أعلى الشاشة. اسحب شمال لتفاصيل أعلى ويمين لأداء أسرع، وAuto بيغيّرها حسب الأداء لو اخترته.','Open Graphics in the top bar. Slide left for more detail, right for speed. Auto adapts to your frame rate.');
+ if(/graphics|performance|fps|جرافي|بط[يء]|تقطيع|أداء|اداء/i.test(q))return lang('افتح إعدادات الرسوم من أعلى الشاشة. اسحب يمين لتفاصيل أعلى وشمال لأداء أسرع، وAuto بيغيّرها حسب الأداء لو اخترته.','Open Graphics in the top bar. Slide right for more detail, left for speed. Auto adapts to your frame rate.');
  if(/camera|world|view|كامير|عالم|تصوير|ليل|نهار/i.test(q))return lang('من Live 3D افتح World على الموبايل أو الترس في Pond Controls على الكمبيوتر. اختار الكاميرا أو غيّر وقت اليوم.','In Live 3D open World on mobile or the gear in Pond Controls on desktop to change the view or time of day.');
  if(/pid|تحكم|استرجاع|عد[ّل]|غيّر|تعديل|controls|reset|change/i.test(q))return lang('في Live 3D افتح Controls وحرّك مؤشرات المياه. جرّب Critical، وبعدها PID لمتابعة التعافي، أو Reset للرجوع للبداية.','Open Controls in Live 3D to adjust the water. Try Critical, then PID to watch recovery or Reset to start over.');
  if(/dashboard|overview|توقع|داش|لوحة|رسم|trend/i.test(q))return lang('افتح Overview عشان تشوف التوقع بعد ٣ ساعات، نسبة البقاء وسجل القراءات. تعديلك للمياه بينتقل معاك بين الصفحتين.','Overview shows the three-hour forecast, survival and reading history. Water settings carry across both views.');

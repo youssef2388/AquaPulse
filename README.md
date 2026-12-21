@@ -12,7 +12,7 @@ What happens to a tilapia pond when oxygen drops? AquaPulse is a student project
 2. Choose **Critical** to simulate extreme conditions. Watch the fish and inspect the health, survival and three-hour risk indicators.
 3. Start **PID Recovery** and look at the aerator. Open **Overview** to explore the readings or try different inputs.
 
-Use the clapperboard or press **V** to tour the pond. The graphics slider moves from more detail on the left to faster rendering on the right. Choose **Auto** for adaptive graphics. Tap the information icon for the project, team and a short preview of the **AP-R2** sensor concept.
+Use the clapperboard or press **V** to tour the pond. The graphics slider moves from faster rendering on the left to more detail on the right. Choose **Auto** for adaptive graphics. Tap the information icon for the project, team and a short preview of the **AP-R2** sensor concept.
 
 ### How to read the results
 
