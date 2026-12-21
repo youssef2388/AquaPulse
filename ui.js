@@ -115,6 +115,7 @@ let ar=false;
 const lang=(a,b)=>ar?a:b;
 const pond=()=>window.__AQUAPULSE__?.getState();
 function answer(q){
+ if(/\bai\b|models?|machine learning|الذكاء|النماذج|الموديلات/i.test(q))return lang('افتح AI Lab وقارن بين 28 و28.1 درجة. عندنا نموذج لتصنيف حالة الحوض، ونموذج لتقدير البقاء، ونموذج للتنبؤ بالخطر بعد ٣ ساعات. نتائج الاختبار موجودة تحت الأمثلة.','Open AI Lab and compare 28°C with 28.1°C. Our models classify pond health, estimate survival and forecast risk three hours ahead. Scroll down for the test results.');
  const live=pond(),s=live?.sensors||window.readPond?.(),o=s?.dissolved_oxygen??s?.dissolvedOxygen;
  if(/graphics|performance|fps|جرافي|بط[يء]|تقطيع|أداء|اداء/i.test(q))return lang('افتح إعدادات الرسوم من أعلى الشاشة. اسحب يمين لتفاصيل أعلى وشمال لأداء أسرع، وAuto بيغيّرها حسب الأداء لو اخترته.','Open Graphics in the top bar. Slide right for more detail, left for speed. Auto adapts to your frame rate.');
  if(/camera|world|view|كامير|عالم|تصوير|ليل|نهار/i.test(q))return lang('من Live 3D افتح World على الموبايل أو الترس في Pond Controls على الكمبيوتر. اختار الكاميرا أو غيّر وقت اليوم.','In Live 3D open World on mobile or the gear in Pond Controls on desktop to change the view or time of day.');
@@ -132,7 +133,7 @@ function language(){
  $('#chat .inner').dir=ar?'rtl':'ltr';$('#chat .inner').lang=ar?'ar':'en';$('#lang').textContent=ar?'EN':'عربي';
  $('#chat input').placeholder=lang('اسأل نبضة…','Ask Nabda…');
  $('#prompts').replaceChildren();$('#answers').replaceChildren();message(answer(''));
- lang(['حالة الحوض','التحكم','الكاميرا','الجرافيكس'],['Pond health','Controls','Camera','Graphics']).forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask(q);$('#prompts').append(b)});
+ lang(['نماذج الذكاء الاصطناعي','حالة الحوض','التحكم','الكاميرا','الجرافيكس'],['AI models','Pond health','Controls','Camera','Graphics']).forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask(q);$('#prompts').append(b)});
 }
 language();$('#lang').onclick=()=>{ar=!ar;language()};
 $('#chat form').onsubmit=e=>{e.preventDefault();const input=$('#chat input');if(input.value.trim())ask(input.value.trim());input.value=''};
@@ -141,7 +142,7 @@ window.addEventListener('aquapulse:fused-telemetry',()=>{const h=pond()?.fused.h
 })();
 (()=>{
 const box=document.querySelector('#project'),clip=box.querySelector('video'),open=document.querySelector('#about');
-open.onclick=()=>{box.showModal();box.scrollTop=0};
+
 box.addEventListener('close',()=>clip.pause());
 for(const tab of box.querySelectorAll('[data-page]'))tab.onclick=()=>{
  for(const button of box.querySelectorAll('[data-page]'))button.setAttribute('aria-pressed',button===tab);
@@ -152,4 +153,23 @@ for(const tab of box.querySelectorAll('[data-page]'))tab.onclick=()=>{
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)clip.play().catch(()=>{});
  }else clip.pause()
 };
+
+const samples=[[1,"93.99",10,1],[1,"95.12",18,1],[1,"95.40",37,1],[0,"95.52",64,0]];
+function pick(i){
+ const [status,survival,score,safe]=samples[i];
+ for(const btn of box.querySelectorAll('[data-temp]'))btn.setAttribute('aria-pressed',Number(btn.dataset.temp)===i);
+ box.querySelector('#ai-results').dataset.alert=String(!safe);
+ box.querySelector('#now-label').textContent=status?'Stable':'At risk';
+ box.querySelector('#survival-label').textContent=survival+'%';
+ box.querySelector('#risk-label').textContent=score+'%';
+ box.querySelector('#ai-track span').style.width=score+'%';
+ box.querySelector('#ai-verdict').textContent=safe?'No alert predicted for +3h':'Risk predicted for +3h';
+}
+for(const btn of box.querySelectorAll('[data-temp]'))btn.onclick=()=>pick(+btn.dataset.temp);
+pick(2);
+const showLab=()=>{if(!box.open)box.showModal();box.querySelector('[data-page="ai-lab"]').click();box.scrollTop=0};
+open.onclick=showLab;
+function openHash(){if(location.hash==='#ai')showLab()}
+window.addEventListener('hashchange',openHash);openHash();
+box.addEventListener('close',()=>{if(location.hash==='#ai')history.replaceState(null,'',location.pathname+location.search+'#live')});
 })();

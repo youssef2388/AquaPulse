@@ -17,3 +17,35 @@
 #root .model-badge{white-space:nowrap}
 @media(max-width:370px){#bar #tools button{width:34px;height:36px}#bar a{padding-inline:6px}#bar nav{gap:0}}
 @media(max-width:318px){#bar #tools button{width:31px}#bar nav i{display:none}#bar a{padding-inline:4px}}
+
+#bar #about{border-radius:24px;font-weight:650;background:#cfed7915;color:#cfed79;width:auto;height:36px;min-height:36px;padding:0 14px;white-space:nowrap}
+#bar #about:hover{background:#cfed7930}
+#bar nav{white-space:nowrap}
+#project #ai-lab h2{font-size:22px}
+#project .project-inner nav button{padding-inline:3px}
+#project #ai-lab p{font-size:14px;line-height:1.5}
+#project .temperatures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#project .temperatures button{font-size:14px;border:1px solid #ffffff30;padding:0;font-weight:550}
+#project .temperatures button[aria-pressed=true]{color:#092331;background:#a5edf1;border-color:#a5edf1}
+#readings,#project #ai-lab #ai-note{color:#afcbd4;font-size:12px;line-height:1.5;margin:10px 0}
+#ai-results{background:#081f28;border-radius:16px;padding:4px 15px 12px}
+#ai-results>div:nth-child(-n+3){display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:4px;padding:10px 0}
+#ai-results>div:nth-child(-n+2){border-bottom:1px solid #ffffff1c}
+#ai-results small{display:block;color:#a6c7d3;font-size:12px}
+#ai-results strong{font-size:18px;color:#a5edf1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ai-results{--score:#cfed79}
+#ai-results[data-alert=true]{--score:#ff998b}
+#ai-results :is(#risk-label,#ai-verdict,#now-label){color:var(--score)}
+#ai-track{background:#214554;height:6px;border-radius:8px}
+#ai-track span{display:block;height:100%;border-radius:inherit;background:var(--score)}
+#ai-verdict{font-weight:550;font-size:13px;margin-top:7px}
+#validation{border-top:1px solid #ffffff2a;margin-top:14px}
+#validation summary{cursor:pointer;padding:14px 0;font-weight:600;color:#cfed79}
+#validation table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;background:#09242e}
+#validation :is(td,th){padding:8px 4px;border:1px solid #ffffff22}
+#validation td{font-family:"Geist Mono Variable",monospace;color:#cfed79}
+.lab-stats{display:flex;justify-content:space-between;gap:4px;font-size:12px;color:#bad2dc}
+.lab-stats b{display:block;font-size:20px}
+@media(max-width:950px),(max-height:540px){#bar #about{padding:0 10px}#bar nav a{padding-inline:9px}}
+@media(max-width:385px){#bar nav a,#bar #about{padding-inline:7px}#bar nav{gap:0}#bar #tools button{width:36px}}
+@media(max-width:345px){#bar nav a,#bar #about{padding-inline:5px;font-size:12px}#bar #tools button{width:33px}#bar nav i{display:none}#project .project-inner{padding-inline:12px}#project .project-inner nav button,#project .temperatures button{font-size:12px}}

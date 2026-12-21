@@ -4,20 +4,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e2631"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>AquaPulse • Live pond</title>
-<link rel="icon" href="./assets/icons/tilapia.svg"><link rel="stylesheet" href="ui.css?v=5">
+<link rel="icon" href="./assets/icons/tilapia.svg"><link rel="stylesheet" href="ui.css?v=7">
 <meta name="description" content="Explore a 3D tilapia pond, adjust four water readings and compare a simulated three-hour outlook.">
-<meta property="og:title" content="AquaPulse · Interactive 3D pond">
-<meta property="og:description" content="Change the water conditions, watch the fish and try the aeration controls. A computer engineering student project.">
+<meta property="og:title" content="AquaPulse · AI for tilapia ponds">
+<meta property="og:description" content="Explore three machine learning models for pond health, survival and early warning in an interactive 3D simulation.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://youssef2388.github.io/AquaPulse/">
-<meta property="og:image" content="https://youssef2388.github.io/AquaPulse/media/cover.jpg">
+<meta property="og:image" content="https://youssef2388.github.io/AquaPulse/media/ai-cover.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AquaPulse 3D tilapia pond in a glass laboratory">
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <header id="bar">
 <img id="brand" src="./assets/brand/aquapulse-wordmark.svg" alt="AquaPulse">
-<nav aria-label="Views"><a href="#live"><i></i>Live 3D</a><a href="#overview">Overview</a></nav>
-<div id="tools"><button id="about" title="About AquaPulse" aria-label="About AquaPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1m1-3v-.1"/></svg></button>
+<nav aria-label="Views"><a href="#live"><i></i>Live 3D</a><a href="#overview">Overview</a><button id="about" aria-label="AI Lab and project information" aria-haspopup="dialog">AI Lab</button></nav>
+<div id="tools">
 <button id="graphics" title="Graphics & performance" aria-label="Graphics & performance"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="3"/><path d="m3 15 6-6 5 5 3-3 5 5M9 21h6M12 18v3"/><circle cx="16" cy="7" r="1"/></svg></button>
 <button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <button id="nabda" title="Nabda • نبضة" aria-label="Nabda • نبضة">      <svg viewBox="0 0 80 58" aria-hidden="true">
@@ -37,17 +37,45 @@
 </div>
 </header>
 <div id="root"></div>
-<div id="loading" role="status"><img src="./assets/brand/compact-a-mark.svg" alt=""><span>Preparing AquaPulse…</span><div hidden><a href="#overview">Overview</a> <button onclick="location.reload()">Retry</button></div></div>
+<div id="loading" role="status"><img src="./assets/brand/compact-a-mark.svg" alt=""><span>Preparing AquaPulse · AI & 3D…</span><div hidden><a href="#overview">Overview</a> <button onclick="location.reload()">Retry</button></div></div>
 <div id="mobile">
 <button data-open="world" aria-label="World" title="World"><svg viewBox="0 0 24 24"><path d="m10 2-.5 2.4L7 5.5 4.8 4.3 2.6 8l1.9 1.8v4.4L2.6 16l2.2 3.7L7 18.5l2.5 1.1L10 22h4l.5-2.4 2.5-1.1 2.2 1.2 2.2-3.7-1.9-1.8V9.8L21.4 8l-2.2-3.7L17 5.5l-2.5-1.1L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg></button><button data-open="left"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span id="health">Health</span></button>
 <button data-open="right"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Controls</button>
 <button id="cinema" aria-label="Cinematic tour (V)" title="Cinematic tour (V)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM3 10 2 6l18-4 1 4zM7 5l4 3m2-4 4 3"/><path d="m10 13 4 2-4 2z" fill="currentColor"/></svg></button>
 </div>
-<dialog id="project" aria-label="About AquaPulse">
-<header>About AquaPulse<button data-close aria-label="Close">×</button></header>
+<dialog id="project" aria-label="AquaPulse · AI Project">
+<header>AquaPulse · AI Project<button data-close aria-label="Close">×</button></header>
 <div class="project-inner">
-<nav aria-label="Project information"><button data-page="story" aria-pressed="true">Project</button><button data-page="future" aria-pressed="false">Future</button><button data-page="team" aria-pressed="false">Team</button></nav>
-<section id="story">
+<nav aria-label="Project information"><button data-page="ai-lab" aria-pressed="true">AI Lab</button><button data-page="story" aria-pressed="false">Project</button><button data-page="future" aria-pressed="false">Future</button><button data-page="team" aria-pressed="false">Team</button></nav>
+<section id="ai-lab">
+<div class="kicker">Artificial intelligence · 3 models</div>
+<h2>Can we flag risk three hours ahead?</h2>
+<p>Choose a temperature to compare four recorded examples from the original models.</p>
+<div class="temperatures" role="group" aria-label="Water temperature in degrees Celsius">
+<button data-temp="0" aria-pressed="false">26.8°C</button><button data-temp="1" aria-pressed="false">27.8°C</button><button data-temp="2" aria-pressed="true">28.0°C</button><button data-temp="3" aria-pressed="false">28.1°C</button>
+</div>
+<div id="readings">Oxygen 7.5 mg/L · pH 7.8 · Turbidity 2.9 NTU<br>No change over the previous hour in each example.</div>
+<div id="ai-results" aria-live="polite" aria-atomic="true">
+<div><div>Current status<small>Decision tree classifier</small></div><strong id="now-label"></strong></div>
+<div><div>Estimated survival<small>Random forest regressor</small></div><strong id="survival-label"></strong></div>
+<div><div>3-hour risk score<small>Random forest classifier</small></div><strong id="risk-label"></strong></div>
+<div id="ai-track"><span></span></div>
+<div id="ai-verdict"></div>
+</div>
+<p id="ai-note">The models learn separate targets. A high survival estimate can coexist with a risk alert. These examples do not establish safe limits for real ponds.</p>
+<details id="validation" open>
+<summary>Model evaluation</summary>
+<div class="lab-stats"><span><b>4,383</b>hourly readings</span><span><b>80 / 20</b>train / test</span><span><b>4</b>water sensors</span></div>
+<p>We excluded columns that revealed the target and compared four classifiers. All four matched the current status labels on this split.</p>
+<p><b>Current status</b> · The decision tree classified 877 of 877 test readings correctly.</p>
+<p><b>Survival</b> · The random forest regressor had a mean absolute error of 0.0014 percentage points against the dataset labels.</p>
+<p><b>3-hour forecast</b> · We added hourly changes in temperature, oxygen and pH, and used the risk label three hours later.</p>
+<table aria-label="Three-hour forecast confusion matrix"><thead><tr><th>Actual ↓</th><th>Flagged</th><th>No alert</th></tr></thead><tbody><tr><th>At risk</th><td>141</td><td>0</td></tr><tr><th>Stable</th><td>1</td><td>734</td></tr></tbody></table>
+<p>Across 876 test hours, the model missed no at-risk cases and raised one false alarm.</p>
+<aside>The final fifth of the time series had no at-risk cases, so we used a stratified random split for classification. Nearby hours can be similar. Performance on new ponds and future seasons remains untested.</aside>
+</details>
+</section>
+<section id="story" hidden>
 <div class="kicker">Nile tilapia · Interactive demo</div>
 <h2>What happens when oxygen drops?</h2>
 <p>Change the water temperature, dissolved oxygen, pH or turbidity. Watch the fish and check the three-hour outlook in Overview.</p>
@@ -72,6 +100,6 @@
 <div class="inner" dir="ltr" lang="en"><div id="answers" aria-live="polite"></div><div id="prompts"></div>
 <form><input autocomplete="off" maxlength="180" required aria-label="Ask Nabda"><button aria-label="Send">↑</button></form></div></dialog>
 <div id="notice" hidden role="status"><span></span><button id="adjust">Graphics</button><button aria-label="Dismiss">×</button></div>
-<script defer src="ui.js?v=6"></script>
+<script defer src="ui.js?v=7"></script>
 <script type="module" src="app.js?v=5"></script>
 </body></html>
