@@ -1,6 +1,6 @@
 # AquaPulse · Machine learning for tilapia ponds
 
-[**Explore AI Lab**](https://youssef2388.github.io/AquaPulse/#ai) · [**Open Live 3D**](https://youssef2388.github.io/AquaPulse/#live) · [**Explore the dashboard**](https://youssef2388.github.io/AquaPulse/#overview)
+[**Explore AI Lab**](https://youssef2388.github.io/AquaPulse/#ai) · [**Open Live 3D**](https://youssef2388.github.io/AquaPulse/#live) · [**Explore the dashboard**](https://youssef2388.github.io/AquaPulse/#overview) · [**Interactive diagram**](https://youssef2388.github.io/AquaPulse/architecture.html?theme=dark)
 
 [![AquaPulse presentation cover with the project team and supervisors](media/aquapulse-presentation.png)](https://youssef2388.github.io/AquaPulse/#live)
 
@@ -10,11 +10,13 @@ Can a model flag risk in a tilapia pond three hours in advance? Our AI course pr
 
 Three models answer different questions about the pond. Is it at risk now? What is the estimated survival rate? Could conditions become risky in three hours?
 
-[![AquaPulse architecture showing the three models, saved predictions, scenario matching and the two pond views](media/architecture.png)](media/architecture.png)
+[**Explore the interactive diagram ↗**](https://youssef2388.github.io/AquaPulse/architecture.html?theme=dark) · Select a model to see its test results, or trace a route through the pond simulation.
+
+[![AquaPulse architecture showing the three models, saved predictions, scenario matching and the two pond views](media/architecture.png)](https://youssef2388.github.io/AquaPulse/architecture.html?theme=dark)
 
 The left side shows how we evaluated the models offline. On the right, the browser uses saved predictions for matching scenarios and estimates other results from nearby examples. The trained models stay out of the demo.
 
-<sub>Diagram created with [Archify](https://github.com/tt-a1i/archify). Click the image to enlarge.</sub>
+<sub>Diagram created with [Archify](https://github.com/tt-a1i/archify). [Runtime notices](docs/archify/NOTICE).</sub>
 
 ### Evaluation on the project dataset
 
@@ -32,7 +34,11 @@ We excluded target-revealing columns and compared four classifiers for current s
 2. Choose **Critical** to simulate extreme conditions. Watch the fish and inspect the health, survival and three-hour risk indicators.
 3. Start **PID Recovery** and look at the aerator. Open **Overview** to explore the readings or try different inputs.
 
-Use the clapperboard or press **V** to tour the pond. The graphics slider moves from faster rendering on the left to more detail on the right. Choose **Auto** for adaptive graphics. Tap **AI Lab** for the project, team and a short preview of the **AP-R2** sensor concept.
+Use the clapperboard or press **V** to tour the pond. The graphics slider has ten levels. Start at **Fast 3D · Medium (50%)**. Try 60% or 70% for sharper fish and water before switching to the Original renderer at 80–100%. Choose **Auto** for adaptive graphics. Tap **AI Lab** for the project, team and a short preview of the **AP-R2** sensor concept.
+
+### Nabda in Overview
+
+Drag the fish, tap to chat, or try the keyboard in **Overview**. Use **1–8** for tricks, **9** for a tour of the three indicators and **T** to hide or show Nabda. Move with **Numpad 1 / 3 / 5 / 2** (left / right / up / down), swim around the edge with **Numpad 8** and press **Esc** to return. Live 3D keeps its own keyboard controls.
 
 ### How to read the results
 

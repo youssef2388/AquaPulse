@@ -49,3 +49,48 @@
 @media(max-width:950px),(max-height:540px){#bar #about{padding:0 10px}#bar nav a{padding-inline:9px}}
 @media(max-width:385px){#bar nav a,#bar #about{padding-inline:7px}#bar nav{gap:0}#bar #tools button{width:36px}}
 @media(max-width:345px){#bar nav a,#bar #about{padding-inline:5px;font-size:12px}#bar #tools button{width:33px}#bar nav i{display:none}#project .project-inner{padding-inline:12px}#project .project-inner nav button,#project .temperatures button{font-size:12px}}
+
+#bar #nabda :is(.swim,.face,.tail,.eyes,.joy,.sleep) {transform-box:fill-box;transform-origin:center}
+#bar #nabda .face {transform-origin:center;transform:scaleX(var(--direction,1))}
+#bar #nabda .swim {animation:pulse-float 4.6s ease-in-out infinite}
+#bar #nabda .tail {transform-origin:left center;animation:pulse-tail 1.65s ease-in-out infinite}
+#bar #nabda .eyes {animation:pulse-blink 5.9s infinite}
+#bar #nabda .joy,#bar #nabda .sleep {display:none}
+#bar #nabda:is(.happy,:hover,[aria-expanded=true]) .eyes,#bar #nabda.asleep .eyes {display:none}
+#bar #nabda:is(.happy,:hover,[aria-expanded=true]) .joy,#bar #nabda.asleep .sleep {display:block}
+#bar #nabda:is(.happy,:hover,.drag) .tail {animation-duration:.36s}
+#bar #nabda.perched .swim {animation:pulse-breathe 3s ease-in-out infinite;transform-origin:center bottom}
+#bar #nabda.asleep .tail {animation-duration:4s}
+#bar #nabda.drag {cursor:grabbing!important}
+#bar #nabda.drag .swim {animation:none;transform:rotate(var(--lean,0deg))}
+@keyframes pulse-blink {0%,42%,46%,92%,96%,100%{transform:scaleY(1)}44%,94%{transform:scaleY(.09)}}
+@keyframes pulse-float {0%,100%{transform:translate(0,1px) rotate(-2deg)}50%{transform:translate(-3px,-4px) rotate(3deg)}}
+@keyframes pulse-breathe {50%{transform:scale(1.025,.955)}}
+@keyframes pulse-tail {50%{transform:scaleX(.71) rotate(9deg)}}
+#bar #nabda .eyes {transition:translate .17s ease-out}
+#bar #nabda:is([data-pose=feed],[data-pose=dive],[data-pose=roll]) .tail {animation-duration:.29s}
+#bar #nabda .nabda-dot {position:absolute;left:50%;top:50%;pointer-events:none;width:5px;height:5px;border:1px solid #a6eff8;border-radius:50%;opacity:0}
+#bar #nabda .nabda-dot.feed {background:#f6c453;border:0}
+#bar #nabda .nabda-dot.cheer {background:var(--stable-400);border:none;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);width:9px;height:9px}
+#bar #nabda.swimming .tail {animation-duration:.24s}
+#bar #nabda.swimming .swim {animation:none;transform:rotate(var(--tilt,0deg))}
+#bar #nabda.swimming {will-change:left,top}
+#bar #nabda .nabda-dot.love {background:#ff94a7;border:0;border-radius:0;clip-path:polygon(50% 95%,7% 52%,0 28%,12% 10%,30% 6%,50% 23%,70% 6%,88% 10%,100% 28%,93% 52%)}
+#bar #nabda .nabda-dot.fountain {border:1.5px solid #bdfbff;background:radial-gradient(circle at 28% 26%,white 0 6%,#5ce1f02b 16% 65%,#5ce1f099)}
+#bar #nabda .nabda-dot:is(.dizzy,.leap) {border:0;border-radius:0;background:var(--stable-400);clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+#settings #levels{margin:-3px 0 8px;padding:0 6px;justify-content:space-between;background:none}
+#levels i{width:4px;height:4px;border-radius:50%;background:#486675}
+#levels i.on{background:#81e6ef}
+#project #team li{display:flex;align-items:center;gap:12px;padding:6px 0;font-weight:550}
+#team li img{display:block;flex:none;border-radius:50%;object-fit:cover;background:white;outline:1px solid #74e6f6;outline-offset:2px;margin:2px}
+#team .supervisors img{outline-color:#cfed79}
+#team ul{margin:4px 0 12px}
+#bar #nabda svg{display:block;overflow:visible;pointer-events:none}
+#bar #nabda[hidden],#nabda-speech[hidden]{display:none!important}
+#bar #nabda.asleep .joy{display:none}
+#bar #nabda.drag .swim{animation:none;transform:rotate(var(--lean,0deg))}
+#bar #nabda.swimming .tail{animation-duration:.24s}
+#bar #nabda.swimming .swim{animation:none;transform:rotate(var(--tilt,0deg))}
+#nabda-speech{position:fixed;z-index:72;color:#dcfaff;background:#0b2834f5;font:550 13px/1.35 var(--font-sans);padding:7px 13px;border:1px solid #8be7f153;border-radius:16px;max-width:min(240px,84vw);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#bar #nabda :is(.swim,.tail,.eyes){animation:none!important}}
+@media(max-height:500px){#project #team li{padding:4px 0}#team li img{width:32px;height:32px}}

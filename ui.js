@@ -1,11 +1,27 @@
 (()=>{
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),html=document.documentElement,ds=html.dataset,settings=$('#settings'),chat=$('#chat'),notice=$('#notice'),mobile=matchMedia('(max-width:950px), (max-height:540px)');
-const steps=['original high','original medium','fast high','fast medium','fast low','lite medium','lite low'].map(s=>s.split(' '));
-if(location.hash!=='#overview'&&window.aqMobile){for(const href of ["assets/chunk-T4JHROZJ.js","assets/mobile-v5.js"]){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}}const engine=$('#detail'),auto=$('#auto'),tour=$('#cinema');
-let ready=false,mode='manual',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false,idx=2,timer,lastDown=0,ceiling=0;
-try{let v=localStorage.getItem('aq.step4');if(v!==null&&steps[v])idx=+v;if(localStorage.getItem('aq.auto4')==='1')mode='auto'}catch{}
+// Render scale, mesh density and texture bias vary within each renderer.
+// Level 5 retains the previous Fast High budget, including MSAA.
+const steps=[
+ ['original','high','Full',1,1,0,2048],
+ ['original','medium','High',.78,.78,0,1024],
+ ['original','low','Balanced',.58,.55,0,512],
+ ['fast','high','Ultra',1.90,1.45,-.35],
+ ['fast','high','High',1.64,1.2,-.18],
+ ['fast','high','Medium',1.4,1,0],
+ ['fast','medium','Balanced',1,.84,.4],
+ ['fast','low','Low',.84,.72,.85],
+ ['lite','medium','Smooth',.81,.62,.75],
+ ['lite','low','Minimum',.72,.5,1]
+];
+const engine=$('#detail'),auto=$('#auto'),tour=$('#cinema');
+let ready=false,mode='manual',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false,idx=5,timer,lastDown=0,ceiling=0;
+try{let v=localStorage.getItem('aq.stepB'),old=localStorage.getItem('aq.step4');
+ if(v!==null&&steps[v])idx=+v;
+ else if(old!==null)idx=[0,1,5,6,7,8,9][old]??5;
+ if(localStorage.getItem('aq.auto4')==='1')mode='auto'}catch{}
 const preferred=new URLSearchParams(location.search).get('renderer');
-if(['original','fast','lite'].includes(preferred)){idx=steps.findIndex(x=>x[0]===preferred);mode='manual'}
+if(['original','fast','lite'].includes(preferred)){idx=preferred==='fast'?5:steps.findIndex(x=>x[0]===preferred);mode='manual'}
 function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+850}
 function status(){
  $('#stats').textContent=ds.view!=='live'?'FPS in Live 3D':!ready?'Loading…':fps?fps+' FPS':'Measuring FPS…';
@@ -13,15 +29,19 @@ function status(){
 // Saved presets run from highest to lowest. The slider increases from left to right.
 const sliderIndex=()=>steps.length-1-engine.valueAsNumber;
 function show(i){
- const [scene,q]=steps[i],label=scene[0].toUpperCase()+scene.slice(1)+' 3D · '+q[0].toUpperCase()+q.slice(1);
+ const [scene,,name]=steps[i],label=scene[0].toUpperCase()+scene.slice(1)+' 3D · '+name+' · '+(10-i)*10+'%';
+ for(const [j,mark] of [...all('#levels i')].entries())mark.classList.toggle('on',j<10-i);
  engine.value=steps.length-1-i;engine.setAttribute('aria-valuetext',label);$('#preset').textContent=label;auto.setAttribute('aria-pressed',mode==='auto');
 }
 function apply(i,save=true){
- clearTimeout(timer);const before=window.aqEngine;idx=i;show(i);
- const [scene,q]=steps[i];window.aqEngine=scene;window.aqLite=scene==='lite';window.aqMobile=scene!=='original';
+ clearTimeout(timer);const before=window.aqSceneKey;idx=i;show(i);
+ const [scene,q,name,scale,mesh,bias,shadow]=steps[i];
+ window.aqProfile={level:10-i,scale,mesh,bias,shadow,aa:scene==='fast'&&q==='high'};
+ window.aqSceneKey=scene+(window.aqProfile.aa?'-aa':'');
+ window.aqEngine=scene;window.aqLite=scene==='lite';window.aqMobile=scene!=='original';
  ds.quality=q;notice.hidden=true;
- if(save)try{localStorage.setItem('aq.step4',i);localStorage.setItem('aq.auto4',mode==='auto'?'1':'0')}catch{}
- if(before&&before!==scene){ready=false;sheet();document.body.classList.remove('ready');$('#loading span').textContent='Preparing '+scene+' 3D…';$('#loading div').hidden=true;window.swapScene?.()}
+ if(save)try{localStorage.setItem('aq.stepB',i);localStorage.setItem('aq.auto4',mode==='auto'?'1':'0')}catch{}
+ if(before&&before!==window.aqSceneKey){ready=false;sheet();document.body.classList.remove('ready');$('#loading span').textContent='Preparing '+scene+' 3D…';$('#loading div').hidden=true;window.swapScene?.()}
  else if(before)window.dispatchEvent(new Event('aq:quality'));
  resetSample();status();
 }
@@ -30,6 +50,11 @@ engine.onchange=()=>{clearTimeout(timer);timer=setTimeout(()=>apply(sliderIndex(
 auto.onclick=()=>{mode=mode==='auto'?'manual':'auto';ceiling=0;lastDown=0;apply(sliderIndex())};
 tour.onclick=()=>{sheet();const a=window.__AQUAPULSE__;a?.toggleTour();tour.setAttribute('aria-pressed',!!a?.getState().cameraTour)};
 apply(idx,false);
+if(location.hash!=='#overview'&&window.aqMobile){
+ for(const href of ['assets/chunk-T4JHROZJ.js','assets/mobile-v5.js?v=B']){
+  const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)
+ }
+}
 
 function notify(message,action=false){notice.hidden=false;$('#notice span').textContent=message;$('#adjust').hidden=!action}
 $('#notice button:last-child').onclick=()=>notice.hidden=true;
@@ -41,9 +66,9 @@ window.pondFrame=now=>{
  slow=fps<25?slow+1:0;fast=fps>49?fast+1:0;
  tour.setAttribute('aria-pressed',!!window.__AQUAPULSE__?.getState().cameraTour);
  if(mode==='auto'){
- if(slow>=2&&idx<6){ceiling=idx+1;lastDown=now;apply(idx+1)}
+ if(slow>=2&&idx<steps.length-1){ceiling=idx+1;lastDown=now;apply(idx+1)}
  else if(fast>=6&&idx>0&&(!lastDown||idx>ceiling||now-lastDown>90000))apply(idx-1);
- }else if(slow>=3&&idx<6&&!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. Slide left for speed.',true)}
+ }else if(slow>=3&&idx<steps.length-1&&!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. Slide left for speed.',true)}
 
 };
 document.addEventListener('visibilitychange',resetSample);window.addEventListener('resize',resetSample);
@@ -82,33 +107,7 @@ document.addEventListener('click',e=>{
  if(!e.isTrusted||e.target.closest('#full')||ds.view!=='live'||document.fullscreenElement||document.webkitFullscreenElement)return;
  try{(html.requestFullscreen||html.webkitRequestFullscreen)?.call(html)?.catch(()=>{})}catch{}
 },{capture:true,once:true});
-const fish=$('#nabda'),icon=fish.querySelector('svg'),motion=matchMedia('(prefers-reduced-motion: reduce)');
-let drag,ignoreTap=0,offsetX=0,offsetY=0;
-function swim(flip){
- if(motion.matches)return;
- icon.getAnimations().forEach(a=>a.cancel());
- icon.animate(flip?['rotate(0deg)','translateY(9px) rotate(160deg)','rotate(360deg)'].map(transform=>({transform})):[{transform:'rotate(-12deg)'},{transform:'translateY(-5px) rotate(12deg)'},{transform:'none'}],{duration:flip?610:420,easing:'ease-in-out'});
-}
-fish.onpointerdown=e=>{
- if(drag||e.button!==0)return;
- fish.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY,box:fish.getBoundingClientRect()};
-};
-fish.onpointermove=e=>{
- const a=drag;if(!a||a.id!==e.pointerId)return;
- const dx=e.clientX-a.x,dy=e.clientY-a.y;
- if(!a.moved&&Math.hypot(dx,dy)<6)return;
- a.moved=true;fish.classList.add('drag');
- offsetX=a.ox+Math.max(2-a.box.left,Math.min(innerWidth-2-a.box.right,dx));
- offsetY=a.oy+Math.max(2-a.box.top,Math.min(innerHeight-2-a.box.bottom,dy));
- fish.style.translate=offsetX+'px '+offsetY+'px';
-};
-fish.onlostpointercapture=fish.onpointerup=fish.onpointercancel=e=>{
- if(!drag||drag.id!==e.pointerId)return;
- if(drag.moved){ignoreTap=performance.now()+350;swim(true)}
- drag=null;fish.classList.remove('drag');
-};
-fish.onpointerenter=()=>{if(!drag)swim(false)};
-addEventListener('resize',()=>{if(!drag){offsetX=offsetY=0;fish.style.translate='none'}});
+
 addEventListener('keydown',e=>{if(e.code==='KeyV'||e.key==='Escape')requestAnimationFrame(()=>tour.setAttribute('aria-pressed',!!pond()?.cameraTour))});
 
 let ar=false;
@@ -137,7 +136,7 @@ function language(){
 }
 language();$('#lang').onclick=()=>{ar=!ar;language()};
 $('#chat form').onsubmit=e=>{e.preventDefault();const input=$('#chat input');if(input.value.trim())ask(input.value.trim());input.value=''};
-$('#nabda').onclick=()=>{if(performance.now()<ignoreTap)return;chat.showModal();$('#answers').scrollTop=$('#answers').scrollHeight};
+$('#nabda').onclick=()=>{chat.showModal();$('#answers').scrollTop=$('#answers').scrollHeight};
 window.addEventListener('aquapulse:fused-telemetry',()=>{const h=pond()?.fused.healthStatus;if(h&&$('#health').textContent!==h)$('#health').textContent=h});
 })();
 (()=>{
