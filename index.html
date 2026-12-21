@@ -4,12 +4,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e2631"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>AquaPulse • Live pond</title>
-<link rel="icon" href="./assets/icons/tilapia.svg"><link rel="stylesheet" href="ui.css?v=4">
+<link rel="icon" href="./assets/icons/tilapia.svg"><link rel="stylesheet" href="ui.css?v=5">
+<meta name="description" content="Explore a 3D tilapia pond, adjust four water readings and compare a simulated three-hour outlook.">
+<meta property="og:title" content="AquaPulse · Interactive 3D pond">
+<meta property="og:description" content="Change the water conditions, watch the fish and try the aeration controls. A computer engineering student project.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://youssef2388.github.io/AquaPulse/">
+<meta property="og:image" content="https://youssef2388.github.io/AquaPulse/media/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AquaPulse 3D tilapia pond in a glass laboratory">
+<meta name="twitter:card" content="summary_large_image">
 </head><body>
 <header id="bar">
 <img id="brand" src="./assets/brand/aquapulse-wordmark.svg" alt="AquaPulse">
 <nav aria-label="Views"><a href="#live"><i></i>Live 3D</a><a href="#overview">Overview</a></nav>
-<div id="tools">
+<div id="tools"><button id="about" title="About AquaPulse" aria-label="About AquaPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1m1-3v-.1"/></svg></button>
 <button id="graphics" title="Graphics & performance" aria-label="Graphics & performance"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="3"/><path d="m3 15 6-6 5 5 3-3 5 5M9 21h6M12 18v3"/><circle cx="16" cy="7" r="1"/></svg></button>
 <button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <button id="nabda" title="Nabda • نبضة" aria-label="Nabda • نبضة">      <svg viewBox="0 0 80 58" aria-hidden="true">
@@ -35,12 +43,35 @@
 <button data-open="right"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Controls</button>
 <button id="cinema" aria-label="Cinematic tour (V)" title="Cinematic tour (V)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM3 10 2 6l18-4 1 4zM7 5l4 3m2-4 4 3"/><path d="m10 13 4 2-4 2z" fill="currentColor"/></svg></button>
 </div>
+<dialog id="project" aria-label="About AquaPulse">
+<header>About AquaPulse<button data-close aria-label="Close">×</button></header>
+<div class="project-inner">
+<nav aria-label="Project information"><button data-page="story" aria-pressed="true">Project</button><button data-page="future" aria-pressed="false">Future</button><button data-page="team" aria-pressed="false">Team</button></nav>
+<section id="story">
+<div class="kicker">Nile tilapia · Interactive demo</div>
+<h2>What happens when oxygen drops?</h2>
+<p>Change the water temperature, dissolved oxygen, pH or turbidity. Watch the fish and check the three-hour outlook in Overview.</p>
+<p>In Live 3D, open Controls, try Critical, then start PID Recovery to watch the simulated aerator respond.</p>
+<aside><b>Recorded</b> shows saved model outputs for matching demo inputs. <b>Approximate</b> uses nearby examples for other settings. The simulation also applies stress effects. These are simulated readings and estimates, for demonstration only.</aside>
+</section>
+<section id="future" hidden>
+<video controls playsinline muted loop preload="none" aria-label="AP-R2 exterior design animation"></video>
+<div class="kicker">Future concept · AP-R2</div>
+<h2>Taking the sensors to the pond</h2>
+<p>This 3D study shows how a probe could sit below the water while its electronics stay above the surface. The live demo runs independently of hardware.</p>
+</section>
+<section id="team" hidden><div class="kicker">Computer engineering · AI project</div>
+<h2>Project team</h2>
+<ul><li>Youssef El-Rayes</li><li>Mohamed Sherif</li><li>Abdallah Mohamed</li><li>Ahmed El-Alfy</li><li>Ahmed Khalifa</li></ul>
+<div class="kicker">Supervised by</div><p>Dr. Lamiaa Menshawy<br>Eng. Amal Yasser</p>
+</section>
+</div></dialog>
 <dialog id="settings" aria-label="Graphics"><header>Graphics<button data-close aria-label="Close">×</button></header>
 <div class="inner"><div class="pair"><span id="stats"></span><button id="auto" aria-pressed="false">Auto</button></div><output id="preset" for="detail"></output><input type="range" id="detail" min="0" max="6" step="1" value="2" aria-label="Graphics detail"><div class="pair"><span>More detail</span><span>Faster</span></div></div></dialog>
 <dialog id="chat" aria-label="Nabda"><header>Nabda · نبضة <button id="lang">EN</button><button data-close aria-label="Close">×</button></header>
 <div class="inner" dir="ltr" lang="en"><div id="answers" aria-live="polite"></div><div id="prompts"></div>
 <form><input autocomplete="off" maxlength="180" required aria-label="Ask Nabda"><button aria-label="Send">↑</button></form></div></dialog>
 <div id="notice" hidden role="status"><span></span><button id="adjust">Graphics</button><button aria-label="Dismiss">×</button></div>
-<script defer src="ui.js?v=4"></script>
-<script type="module" src="app.js?v=4"></script>
+<script defer src="ui.js?v=5"></script>
+<script type="module" src="app.js?v=5"></script>
 </body></html>

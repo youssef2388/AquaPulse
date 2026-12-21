@@ -1,13 +1,29 @@
 # AquaPulse
 
-[Open AquaPulse](https://youssef2388.github.io/AquaPulse/) · [Fast 3D](https://youssef2388.github.io/AquaPulse/?renderer=fast) · [Original 3D](https://youssef2388.github.io/AquaPulse/?renderer=original)
+[**Open Live 3D**](https://youssef2388.github.io/AquaPulse/#live) · [**Explore the dashboard**](https://youssef2388.github.io/AquaPulse/#overview)
 
-New visitors start in Fast 3D with a 3D conservatory, simplified original aerator, probes, plants and cabinet, animated water and the original fish simulation. [Lite 3D](https://youssef2388.github.io/AquaPulse/?renderer=lite) keeps the previous mobile scene with a baked background for slower devices. In Graphics, slide left for more detail or right for speed. Switching scenes rebuilds the 3D view and carries over water readings. On mobile, use the gear for World, and the clapperboard to start or stop the camera tour (V).
+[![AquaPulse interactive tilapia pond](media/cover.jpg)](https://youssef2388.github.io/AquaPulse/#live)
 
-Interactive tilapia pond simulation and water-quality dashboard. The default view is **Live 3D**. Select **Overview** to edit readings and inspect forecasts. Both views share simulation state in the current tab.
+What happens to a tilapia pond when oxygen drops? AquaPulse is a student project combining water-quality monitoring, machine learning and real-time 3D visualization. This public demo lets you explore the pond in a browser on a phone or computer.
 
-Download **AquaPulse.html** and open it in a modern browser, or serve this folder over HTTP and open **index.html**. WebGL 2 is required for the pond. The dashboard works without WebGL. No installation, backend or API key is required. Open `#overview` directly to skip the 3D download. The standalone file is a separate offline option and is never fetched by the website.
+### Try a scenario
 
-Drag Nabda to move the fish, or tap to open the local guide in English and switch to Arabic. Graphics start on High. A sustained low frame rate can trigger a suggestion. Manual quality stays fixed. Select Auto to allow gradual changes when frame rate stays low or recovers. The first tap in Live 3D requests fullscreen when supported. The highlighted fullscreen button exits it.
+1. In **Live 3D**, open **Controls** and choose **Reset pond**.
+2. Choose **Critical** to simulate extreme conditions. Watch the fish and inspect the health, survival and three-hour risk indicators.
+3. Start **PID Recovery** and look at the aerator. Open **Overview** to explore the readings or try different inputs.
 
-This is a simulation. Predictions use the bundled project models. No sensor records are sent to a server.
+Use the clapperboard or press **V** to tour the pond. The graphics slider moves from more detail on the left to faster rendering on the right. Choose **Auto** for adaptive graphics. Tap the information icon for the project, team and a short preview of the **AP-R2** sensor concept.
+
+### How to read the results
+
+- **Recorded** means the demo found saved outputs from the original models for matching readings and changes in temperature, oxygen and pH.
+- **Approximate** means the demo estimated the outputs from nearby examples. Free adjustments can produce different values from the original models.
+- The simulator also applies stress effects. Survival and risk indicators are educational illustrations. The application receives no measurements from a physical pond and should not be used to operate one.
+
+The current web build runs locally in the browser using sample outputs. It requires WebGL 2 for the pond. The dashboard can be opened separately.
+
+### Project team
+
+Youssef El-Rayes · Mohamed Sherif · Abdallah Mohamed · Ahmed El-Alfy · Ahmed Khalifa
+
+Supervised by Dr. Lamiaa Menshawy and Eng. Amal Yasser.
