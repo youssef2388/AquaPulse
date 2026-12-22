@@ -192,26 +192,27 @@ export function installProbe(scene) {
   function load() {
     if (rig.loading || rig.probe || rig.closed) return;
     rig.loading = true;
-    fetch("./assets/pond-probe.aqp?v=D").then(async response => {
+    fetch("./assets/pond-probe.aqp?v=E").then(async response => {
       if (!response.ok) throw Error("Missing pond probe");
       const {geo, art, tiles} = await unpack(response);
       if (rig.closed) return art.dispose();
+      const hasEnv = scene.environment ? 1 : 0;
       const skin = new Material({metalness: 1, roughness: 1, side: 2});
       skin.onBeforeCompile = shader => {
-        shader.uniforms.aqArt = {value: art}; shader.uniforms.aqTiles = {value: tiles};
+        shader.uniforms.aqArt = {value: art}; shader.uniforms.aqTiles = {value: tiles}; shader.uniforms.aqEnv = {value: hasEnv};
         shader.vertexShader = shader.vertexShader
           .replace("#include <common>", "#include <common>\nattribute vec4 color,finish; attribute vec2 place; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
           .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint=color.rgb*color.rgb; vFinish=finish; vPlace=place;");
         shader.fragmentShader = shader.fragmentShader
-          .replace("#include <common>", "#include <common>\nuniform sampler2D aqArt; uniform float aqTiles; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
+          .replace("#include <common>", "#include <common>\nuniform sampler2D aqArt; uniform float aqTiles, aqEnv; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
           .replace("#include <color_fragment>", `
             float aqTile=floor(vFinish.a*255.+.5);
             vec2 aqAt=clamp(vPlace,.006,.994), aqDx=dFdx(vPlace), aqDy=dFdy(vPlace), aqStep=vec2(1./aqTiles,1.);
             diffuseColor.rgb=aqTile<.5 ? vTint
               : textureGrad(aqArt,vec2(aqAt.x+aqTile-1.,aqAt.y)*aqStep,aqDx*aqStep,aqDy*aqStep).rgb;`)
           .replace("#include <roughnessmap_fragment>", "float roughnessFactor=clamp(vFinish.y,.16,1.);")
-          .replace("#include <metalnessmap_fragment>", "float metalnessFactor=vFinish.x;")
-          .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vTint*vFinish.z*2.4;");
+          .replace("#include <metalnessmap_fragment>", "float metalnessFactor=vFinish.x*(aqEnv>.5?1.:.35);")
+          .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vTint*vFinish.z*2.4+(aqEnv<.5?diffuseColor.rgb*.14:vec3(0.));");
       };
       const probe = rig.probe = new Mesh(geo, skin);
       rig.art = art;

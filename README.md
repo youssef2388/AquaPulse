@@ -38,14 +38,14 @@ Use the clapperboard or press **V** to tour the pond.
 
 ### Graphics
 
-Ten feature-based levels, set with **−** and **+**, built so phones stay crisp and smooth instead of crushing resolution:
+Ten progressive feature levels, set with **−** and **+**, tuned so phones step smoothly from ultra-light 60 FPS all the way to rich ~30 FPS lighting and reflections without crashing:
 
-- **1–2 · Lite:** Single-pass renderer with a baked conservatory room and zero offscreen effects for maximum speed and low memory on any phone.
-- **3–5 · Fast 3D:** Full 3D conservatory, Nile sky, plants and paddlewheel using fast single-pass lighting (adding hardware MSAA at level 5).
-- **6–7 · Full PBR:** Realistic water, glass refraction and lighting without heavy post-processing; level 7 adds sun shadows and the AP-R2 sensor model.
-- **8–10 · Cinema:** Progressively enables volumetric god-rays and bloom (8), SSAO, polished floor reflections and SMAA (9), and 3K shadows at full detail (10).
+- **1–2 · Lite:** Single-pass renderer with a baked conservatory room and zero offscreen effects for any phone.
+- **3–5 · Fast 3D:** Full 3D conservatory, Nile sky, plants and paddlewheel in one pass (adding hardware MSAA at level 5).
+- **6–8 · Enhanced 3D:** Builds live on Fast 3D MSAA with zero reload — per-pixel lighting, underwater caustics and Fresnel glass (6); polished floor mirror, dynamic sun shadow and richer water (7); underwater sunbeam god-rays, 4-ray mirror and the AP-R2 sensor model (8).
+- **9–10 · Original:** The full PBR cinema renderer — **Original · Low** (9, shadows & bloom) and **Original · Full** (10, SSAO, SMAA, volumetric passes & 3K shadows) for flagship devices and PCs.
 
-**Auto** starts safely for each device and adjusts automatically if frame rate drops. **Save a picture** downloads the pond as you see it.
+**Auto** starts safely for each device, accepts 30 FPS comfortably on higher tiers, and steps down automatically if frame rate drops. **Save a picture** downloads the pond as you see it.
 
 ### AI Lab
 
