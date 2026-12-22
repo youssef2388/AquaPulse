@@ -1,5 +1,5 @@
 // AI Lab: move the water, read what the trained models answered.
-import {lookup,loaded} from "./assets/outputs.js?v=C";
+import {lookup,loaded} from "./assets/outputs.js?v=D";
 const $=s=>document.querySelector(s),lab=$('#lab');
 const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 // key, label, unit, lowest, highest, step, digits, trained from, trained to

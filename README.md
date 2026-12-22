@@ -38,7 +38,14 @@ Use the clapperboard or press **V** to tour the pond.
 
 ### Graphics
 
-Ten levels, set with **−** and **+**, from the lightest to the sharpest. All ten draw the same scene with the same lights, water and fish, so changing the level never reloads the pond. A level changes how finely the picture is drawn: resolution, soft shadows, haze, water detail and shadow updates. **Auto** measures the frame rate and moves up or down until it finds the best level the device can hold. **Save a picture** downloads the pond as you see it.
+Ten feature-based levels, set with **−** and **+**, built so phones stay crisp and smooth instead of crushing resolution:
+
+- **1–2 · Lite:** Single-pass renderer with a baked conservatory room and zero offscreen effects for maximum speed and low memory on any phone.
+- **3–5 · Fast 3D:** Full 3D conservatory, Nile sky, plants and paddlewheel using fast single-pass lighting (adding hardware MSAA at level 5).
+- **6–7 · Full PBR:** Realistic water, glass refraction and lighting without heavy post-processing; level 7 adds sun shadows and the AP-R2 sensor model.
+- **8–10 · Cinema:** Progressively enables volumetric god-rays and bloom (8), SSAO, polished floor reflections and SMAA (9), and 3K shadows at full detail (10).
+
+**Auto** starts safely for each device and adjusts automatically if frame rate drops. **Save a picture** downloads the pond as you see it.
 
 ### AI Lab
 

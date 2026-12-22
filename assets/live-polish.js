@@ -1,9 +1,8 @@
 // One pass over the finished Live scene, before its shaders are compiled:
 // 1. parts that never move and share a material become one draw call,
 // 2. near things are drawn before far things, so hidden pixels are skipped,
-// 3. the floor mirrors the tank like polished stone.
-// None of this lowers detail, resolution or frame rate.
-// The four-probe device is loaded here too, once the pond is on screen.
+// 3. the floor mirrors the tank like polished stone (active on Cinema High/Ultra).
+// The four-probe AP-R2 device loads on demand on Levels 7+.
 import {va as merge, z as Matrix4, y as Vector3, G as Geometry, E as Attribute, H as Mesh,
   ia as Material, U as Canvas, r as Srgb} from "./chunk-T4JHROZJ.js";
 
@@ -81,8 +80,8 @@ function rank(scene) {
 }
 
 const POLISH = `
-  // Polished floor: follow the mirrored ray to the tank cabinet and glass.
-  {
+  // Polished floor: follow the mirrored ray to the tank cabinet and glass (Cinema High/Ultra).
+  if (uAqPolish > 0.5) {
     vec3 aqV = normalize(vAqFloor - cameraPosition), aqR = reflect(aqV, vec3(0.,1.,0.));
     float aqF = .13 + .70*pow(1.-clamp(-aqV.y,0.,1.),3.);
     float aqGrain = roughnessFactor;
@@ -108,6 +107,11 @@ const POLISH = `
     outgoingLight = mix(outgoingLight, aqSum/max(aqHit,1e-3), clamp(aqHit*.1667*aqF*2.1, 0., .8));
   }
 `;
+const polishUniform = {value: window.aqProfile?.polish ? 1 : 0};
+if (!window.__aqPolishBound) {
+  window.__aqPolishBound = true;
+  window.addEventListener("aq:quality", () => { polishUniform.value = window.aqProfile?.polish ? 1 : 0; });
+}
 function polishFloor(scene) {
   const hall = scene.children.find(o => o.name === "IndustrialHall");
   const floor = hall?.children.find(o => {
@@ -117,13 +121,15 @@ function polishFloor(scene) {
     return s.x > 9 && s.z > 9 && s.y < .02;
   });
   if (!floor || patched(floor.material)) return false;
+  polishUniform.value = window.aqProfile?.polish ? 1 : 0;
   floor.material.onBeforeCompile = shader => {
+    shader.uniforms.uAqPolish = polishUniform;
     shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAqFloor;")
       .replace("#include <project_vertex>", "#include <project_vertex>\nvAqFloor=(modelMatrix*vec4(transformed,1.)).xyz;");
-    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vAqFloor;")
+    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uAqPolish;\nvarying vec3 vAqFloor;")
       .replace("#include <opaque_fragment>", POLISH + "#include <opaque_fragment>");
   };
-  floor.material.customProgramCacheKey = () => "aq-floor-3";
+  floor.material.customProgramCacheKey = () => "aq-floor-4";
   floor.material.needsUpdate = true;
   return true;
 }
@@ -183,39 +189,52 @@ async function unpack(response) {
 
 export function installProbe(scene) {
   const rig = {};
-  fetch("./assets/pond-probe.aqp?v=C").then(async response => {
-    if (!response.ok) throw Error("Missing pond probe");
-    const {geo, art, tiles} = await unpack(response);
-    if (rig.closed) return art.dispose();
-    const skin = new Material({metalness: 1, roughness: 1, side: 2});
-    skin.onBeforeCompile = shader => {
-      shader.uniforms.aqArt = {value: art}; shader.uniforms.aqTiles = {value: tiles};
-      shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nattribute vec4 color,finish; attribute vec2 place; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint=color.rgb*color.rgb; vFinish=finish; vPlace=place;");
-      shader.fragmentShader = shader.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform sampler2D aqArt; uniform float aqTiles; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
-        .replace("#include <color_fragment>", `
-          float aqTile=floor(vFinish.a*255.+.5);
-          vec2 aqAt=clamp(vPlace,.006,.994), aqDx=dFdx(vPlace), aqDy=dFdy(vPlace), aqStep=vec2(1./aqTiles,1.);
-          diffuseColor.rgb=aqTile<.5 ? vTint
-            : textureGrad(aqArt,vec2(aqAt.x+aqTile-1.,aqAt.y)*aqStep,aqDx*aqStep,aqDy*aqStep).rgb;`)
-        .replace("#include <roughnessmap_fragment>", "float roughnessFactor=clamp(vFinish.y,.16,1.);")
-        .replace("#include <metalnessmap_fragment>", "float metalnessFactor=vFinish.x;")
-        .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vTint*vFinish.z*2.4;");
-    };
-    const probe = rig.probe = new Mesh(geo, skin);
-    rig.art = art;
-    // Seat it in the bracket on the near wall, 10 degrees off vertical.
-    const c = Math.cos(Math.PI/18), s = Math.sin(Math.PI/18), u = Math.cos(Math.PI/150), v = Math.sin(Math.PI/150);
-    probe.quaternion.setFromRotationMatrix(new Matrix4().set(c,-s,0,0, -s*v,-c*v,u,0, -s*u,-c*u,-v,0, 0,0,0,1));
-    probe.name = "AquaPulse four-probe monitor";
-    probe.position.set(-1.47, 1.038, .856);
-    probe.renderOrder = -40;
-    scene.add(probe);
-  }).catch(e => console.warn("Pond sensor", e));
+  function load() {
+    if (rig.loading || rig.probe || rig.closed) return;
+    rig.loading = true;
+    fetch("./assets/pond-probe.aqp?v=D").then(async response => {
+      if (!response.ok) throw Error("Missing pond probe");
+      const {geo, art, tiles} = await unpack(response);
+      if (rig.closed) return art.dispose();
+      const skin = new Material({metalness: 1, roughness: 1, side: 2});
+      skin.onBeforeCompile = shader => {
+        shader.uniforms.aqArt = {value: art}; shader.uniforms.aqTiles = {value: tiles};
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nattribute vec4 color,finish; attribute vec2 place; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint=color.rgb*color.rgb; vFinish=finish; vPlace=place;");
+        shader.fragmentShader = shader.fragmentShader
+          .replace("#include <common>", "#include <common>\nuniform sampler2D aqArt; uniform float aqTiles; varying vec3 vTint; varying vec4 vFinish; varying vec2 vPlace;")
+          .replace("#include <color_fragment>", `
+            float aqTile=floor(vFinish.a*255.+.5);
+            vec2 aqAt=clamp(vPlace,.006,.994), aqDx=dFdx(vPlace), aqDy=dFdy(vPlace), aqStep=vec2(1./aqTiles,1.);
+            diffuseColor.rgb=aqTile<.5 ? vTint
+              : textureGrad(aqArt,vec2(aqAt.x+aqTile-1.,aqAt.y)*aqStep,aqDx*aqStep,aqDy*aqStep).rgb;`)
+          .replace("#include <roughnessmap_fragment>", "float roughnessFactor=clamp(vFinish.y,.16,1.);")
+          .replace("#include <metalnessmap_fragment>", "float metalnessFactor=vFinish.x;")
+          .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=vTint*vFinish.z*2.4;");
+      };
+      const probe = rig.probe = new Mesh(geo, skin);
+      rig.art = art;
+      // Seat it in the bracket on the near wall, 10 degrees off vertical.
+      const c = Math.cos(Math.PI/18), s = Math.sin(Math.PI/18), u = Math.cos(Math.PI/150), v = Math.sin(Math.PI/150);
+      probe.quaternion.setFromRotationMatrix(new Matrix4().set(c,-s,0,0, -s*v,-c*v,u,0, -s*u,-c*u,-v,0, 0,0,0,1));
+      probe.name = "AquaPulse four-probe monitor";
+      probe.position.set(-1.47, 1.038, .856);
+      probe.renderOrder = -40;
+      probe.visible = !!window.aqProfile?.probe;
+      scene.add(probe);
+    }).catch(e => { rig.loading = false; console.warn("Pond sensor", e); });
+  }
+  function sync() {
+    const want = !!window.aqProfile?.probe;
+    if (rig.probe) rig.probe.visible = want;
+    else if (want) load();
+  }
+  sync();
+  window.addEventListener("aq:quality", sync);
   return () => {
     rig.closed = true;
+    window.removeEventListener("aq:quality", sync);
     rig.probe?.removeFromParent(); rig.probe?.geometry.dispose(); rig.probe?.material.dispose(); rig.art?.dispose();
   };
 }
