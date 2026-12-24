@@ -23,14 +23,14 @@ const LEVELS=[
  {engine:'pbr', aa:false,px:1.30,mp:1.15,div:4,ao:0, fog:0, water:0, shadow:1024,sun:3,mesh:.78,bubbles:750, crisp:.08,bloom:1,smaa:0,polish:0,probe:1,lens:0,tier:'medium',label:'Original · Low',  desc:'Original PBR · shadows & bloom (PC / flagship)'},
  {engine:'pbr', aa:false,px:2.00,mp:4.20,div:2,ao:14,fog:44,water:24,shadow:3072,sun:1,mesh:1.00,bubbles:1800,crisp:0,  bloom:1,smaa:1,polish:1,probe:1,lens:1,tier:'high',  label:'Original · Full', desc:'Original cinema · SSAO, SMAA & 3K shadows'}
 ];
-const TOP=LEVELS.length,strip=$('#detail'),less=$('#less'),plus=$('#plus'),auto=$('#auto'),tour=$('#cinema');
-const phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
-let level=0,ready=false,swapping=false,recovered=false,mode='auto',fps=0,start=0,frames=0,slow=0,fast=0,skip=0,warned=false,ceiling=TOP,hit=0,timer;
+const TOP=LEVELS.length,strip=$('#detail'),less=$('#less'),plus=$('#plus'),tour=$('#cinema'),gfxBtn=$('#graphics');
+const adjustBtn=$('#adjust'),openGfxBtn=$('#open-gfx');
+let level=0,ready=false,swapping=false,recovered=false,fps=0,start=0,frames=0,slow=0,fast=0,skip=0,timer;
+let suggestedLevel=null,dismissedSlowFor=0,hintedUp=false,userPicked=false;
 
-function guess(){
- return 7;
-}
-function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+850}
+// Default starting level is 6 (Enhanced Lighting): crisp, fast, and switches 5<->6<->7<->8 with zero reload.
+function guess(){return 6}
+function resetSample(){fps=start=frames=slow=fast=0;skip=performance.now()+900}
 function status(){
  $('#stats').textContent=ds.view!=='live'?'FPS in Live 3D':!ready?'Loading…':fps?fps+' FPS':'Measuring…';
  const c=$('.twin-viewport canvas'),p=window.aqProfile;
@@ -42,7 +42,7 @@ function show(n){
  strip.value=n;strip.style.setProperty('--at',(n-1)/(TOP-1));strip.setAttribute('aria-valuetext','Level '+n+' of '+TOP+' — '+cfg.label);
  $('#preset').textContent=n;$('#word').textContent=cfg.label;
  const badge=$('#gfx-lvl');if(badge)badge.textContent=n;
- less.disabled=n===1;plus.disabled=n===TOP;auto.setAttribute('aria-pressed',mode==='auto');
+ less.disabled=n===1;plus.disabled=n===TOP;
  const c=$('.twin-viewport canvas');
  const dim=ready&&level===n&&c?.width>99?' · '+c.width+' × '+c.height:'';
  $('#picture').textContent=cfg.desc+dim;
@@ -59,8 +59,8 @@ function apply(n,save=true){
  window.aqEngine=cfg.engine;
  window.aqLite=cfg.engine==='lite';
  window.aqMobile=cfg.engine!=='pbr';
- ds.quality=p.tier;notice.hidden=true;
- if(save){keep.set('aq.level5',n);keep.set('aq.auto5',mode==='auto'?'1':'0')}
+ ds.quality=p.tier;notice.hidden=true;suggestedLevel=null;gfxBtn?.classList.remove('aq-nudge');
+ if(save)keep.set('aq.level6',n);
  if(!first){
   if(beforeKey&&beforeKey!==sceneKey){
    swapping=true;ready=false;sheet();document.body.classList.remove('ready');
@@ -71,43 +71,112 @@ function apply(n,save=true){
  resetSample();requestAnimationFrame(status);
 }
 {
- const saved=+keep.get('aq.level5');
- mode=keep.get('aq.auto5')==='0'?'manual':'auto';
+ const saved=+keep.get('aq.level6');
  apply(saved>=1&&saved<=TOP?saved:guess(),false);
 }
-const pick=n=>{mode='manual';recovered=false;apply(n)};
+const pick=n=>{userPicked=true;recovered=false;apply(n)};
 less.onclick=()=>pick(level-1);plus.onclick=()=>pick(level+1);
-strip.oninput=()=>{mode='manual';recovered=false;show(+strip.value);clearTimeout(timer);timer=setTimeout(()=>apply(+strip.value),140)};
-auto.onclick=()=>{mode=mode==='auto'?'manual':'auto';ceiling=TOP;recovered=false;apply(level)};
+strip.oninput=()=>{userPicked=true;recovered=false;show(+strip.value);clearTimeout(timer);timer=setTimeout(()=>apply(+strip.value),140)};
 tour.onclick=()=>{sheet();const a=window.__AQUAPULSE__;a?.toggleTour();tour.setAttribute('aria-pressed',!!a?.getState().cameraTour)};
 
-function notify(message,action=false){notice.hidden=false;$('#notice span').textContent=message;$('#adjust').hidden=!action}
+let nudgeTimer;
+function nudgeGraphics(){
+ if(!gfxBtn)return;
+ clearTimeout(nudgeTimer);
+ gfxBtn.classList.remove('aq-nudge');
+ void gfxBtn.offsetWidth;
+ gfxBtn.classList.add('aq-nudge');
+ nudgeTimer=setTimeout(()=>gfxBtn.classList.remove('aq-nudge'),4200);
+}
+function notify(message,opts=false){
+ notice.hidden=false;
+ $('#notice span').textContent=message;
+ if(typeof opts==='object'&&opts){
+  suggestedLevel=opts.level||null;
+  adjustBtn.textContent=opts.label||'Graphics';
+  adjustBtn.hidden=false;
+  if(openGfxBtn)openGfxBtn.hidden=!opts.showGfx;
+ }else{
+  suggestedLevel=null;
+  adjustBtn.textContent='Graphics';
+  adjustBtn.hidden=!opts;
+  if(openGfxBtn)openGfxBtn.hidden=true;
+ }
+}
 window.aqNotify=notify;
-$('#notice button:last-child').onclick=()=>notice.hidden=true;
-let snap=false;
+$('#notice button:last-child').onclick=()=>{notice.hidden=true;if(suggestedLevel&&suggestedLevel<level)dismissedSlowFor=level;suggestedLevel=null};
+
+function pickLower(cur,curFps){
+ if(cur>=9)return 7;
+ if(cur>=7)return cur-1;
+ if(cur===6)return curFps<16?3:5;
+ if(cur>=4)return 3;
+ return 1;
+}
+
 window.pondFrame=now=>{
- if(snap){snap=false;$('.twin-viewport canvas')?.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AquaPulse pond.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')}
  if(!ready||swapping||document.hidden||ds.view!=='live'||now<skip)return;
  if(!start){start=now;return}
- frames++;if(now-start<1400)return;
+ frames++;if(now-start<1500)return;
  fps=Math.round(1000*frames/(now-start));start=now;frames=0;status();
- // Accept 26+ FPS comfortably so ~30 FPS Enhanced tiers stay locked without dropping.
- slow=fps<26?slow+1:0;fast=fps>=42?fast+1:0;
+ slow=fps<25?slow+1:0;fast=fps>=44?fast+1:0;
  tour.setAttribute('aria-pressed',!!window.__AQUAPULSE__?.getState().cameraTour);
- if(mode==='auto'){
-  if(slow>=2&&level>1){
-   ceiling=level-1;hit=now;
-   const drop=fps<14&&level>=9?7:level-(fps<15?2:1);
-   apply(Math.max(1,drop));
-  }else if(fast>=3&&level<TOP&&(level<ceiling||now-hit>90000)){
-   // Climb smoothly within the current engine (5->6->7->8 or 9->10) with zero reload.
-   const next=LEVELS[level];
-   const cur=LEVELS[level-1];
-   if(next&&next.engine===cur.engine&&next.aa===cur.aa)apply(level+1);
+ // Never auto-switch or interrupt the user with reloads — gently suggest via a clickable notification instead.
+ const busy=settings.open||!!$('#nabda-tour-card')||!!$('.aq-tour-card')||!notice.hidden;
+ if(!busy){
+  if(slow>=2&&level>1&&dismissedSlowFor!==level){
+   dismissedSlowFor=level;
+   const target=pickLower(level,fps);
+   const sameEng=LEVELS[target-1].engine===LEVELS[level-1].engine&&LEVELS[target-1].aa===LEVELS[level-1].aa;
+   nudgeGraphics();
+   notify(
+    `Running at ${fps} FPS — tap to switch to Level ${target} (${LEVELS[target-1].label})${sameEng?' instantly':''}, or test levels in Graphics.`,
+    {level:target,label:`Try Level ${target}`,showGfx:true}
+   );
+  }else if(fast>=2&&!hintedUp&&!userPicked&&level===6){
+   hintedUp=true;
+   nudgeGraphics();
+   notify(
+    `Smooth ${fps} FPS! Tap to try Level 7 (Enhanced · Mirror) instantly with no reload, or explore Graphics.`,
+    {level:7,label:'Try Level 7',showGfx:true}
+   );
   }
- }else if(slow>=3&&level>1&&!warned&&!settings.open){warned=true;notify('Running at '+fps+' FPS. A lower level will be smoother.',true)}
+ }
 };
-$('#photo').onclick=()=>{settings.close();if(ds.view!=='live')location.hash='#live';snap=true};
+
+// Synchronous snapshot capture inside user gesture (works reliably on Desktop & Mobile browsers).
+function captureSnapshot(){
+ const c=$('.twin-viewport canvas');
+ if(!c||!c.width||!c.height){notify('Open Live 3D first to save a snapshot.');return}
+ try{
+  const dataUrl=c.toDataURL('image/png');
+  if(!dataUrl||dataUrl.length<128)throw Error('Blank frame');
+  const bin=atob(dataUrl.split(',')[1]);
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const blob=new Blob([bytes],{type:'image/png'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='AquaPulse-pond.png';
+  a.rel='noopener';
+  a.style.display='none';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+  notify('Snapshot saved! (AquaPulse-pond.png)');
+ }catch(err){
+  console.error('Snapshot failed',err);
+  notify('Could not save snapshot. Try again in Live 3D.');
+ }
+}
+$('#photo').onclick=()=>{
+ settings.close();
+ if(ds.view!=='live'){location.hash='#live';setTimeout(captureSnapshot,400);return}
+ captureSnapshot();
+};
+
 $('#xray-toggle')?.addEventListener('click',()=>{if(ds.view!=='live')location.hash='#live';window.__aqXRay?.toggle();syncXRayBtn()});
 window.addEventListener('aq:xray',syncXRayBtn);
 document.addEventListener('visibilitychange',resetSample);window.addEventListener('resize',resetSample);
@@ -173,10 +242,10 @@ function view(){
 }
 view();addEventListener('hashchange',view);
 if(ds.view==='live'){
- const preload=window.aqMobile?['assets/chunk-T4JHROZJ.js','assets/mobile-v5.js?v=F','assets/xray-lens.js?v=F']:['assets/chunk-T4JHROZJ.js','assets/pond-v5.js?v=F','assets/live-polish.js?v=F','assets/xray-lens.js?v=F'];
+ const preload=window.aqMobile?['assets/chunk-T4JHROZJ.js','assets/mobile-v5.js?v=G','assets/xray-lens.js?v=G']:['assets/chunk-T4JHROZJ.js','assets/pond-v5.js?v=G','assets/live-polish.js?v=G','assets/xray-lens.js?v=G'];
  for(const href of preload){const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)}
 }
-function safeFallback(){return level>=9?7:level>=5?3:1}
+function safeFallback(){return level>=9?6:level>=5?3:1}
 window.pondReady=()=>{
  swapping=false;ready=true;document.body.classList.add('ready');resetSample();status();
  enhanceHudIcons();
@@ -191,12 +260,11 @@ window.pondReady=()=>{
   if(level>1&&!recovered){
    recovered=true;
    const fb=safeFallback();
-   mode='auto';ceiling=fb;
    apply(fb,true);
-   notify('Switched to '+LEVELS[fb-1].label+' to keep 3D running smoothly.',true);
+   notify('Switched to Level '+fb+' ('+LEVELS[fb-1].label+') after a graphics interruption.',true);
    return;
   }
-  keep.set('aq.level5',1);
+  keep.set('aq.level6',1);
   window.pondError(Error('Graphics interrupted'));
  });
  window.dispatchEvent(new Event('aq:ready'));
@@ -206,15 +274,20 @@ window.pondError=err=>{
  if(level>1&&!recovered){
   recovered=true;
   const fb=safeFallback();
-  mode='auto';ceiling=fb;
   apply(fb,true);
   return;
  }
- keep.set('aq.level5',1);
+ keep.set('aq.level6',1);
  $('#loading span').textContent=document.body.classList.contains('started')?'The 3D view stopped. Retry, or choose a lower level in Graphics.':'Could not load the demo. Check your connection and retry.';
  $('#loading div').hidden=false;
 };
-$('#graphics').onclick=$('#adjust').onclick=()=>{notice.hidden=true;status();settings.showModal()};
+function openGraphics(){notice.hidden=true;gfxBtn?.classList.remove('aq-nudge');status();settings.showModal()}
+gfxBtn.onclick=openGraphics;
+if(openGfxBtn)openGfxBtn.onclick=openGraphics;
+adjustBtn.onclick=()=>{
+ if(suggestedLevel){const t=suggestedLevel;suggestedLevel=null;notice.hidden=true;pick(t);return}
+ openGraphics();
+};
 all('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(d=>d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom))d.close()});
 

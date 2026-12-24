@@ -12,7 +12,7 @@ const page=()=>html.dataset.view||'live',live=()=>page()==='live';
 const isMobile=()=>matchMedia('(max-width:950px),(max-height:540px)').matches;
 let lang=store.get('aq.lang')||(navigator.language?.startsWith('ar')?'ar':'en');
 const language=()=>lang,wait=ms=>new Promise(r=>setTimeout(r,ms));
-let pos,origin,drag,hidden=false,ignoreTap=0,idle,roaming=false,rest,peek,following=false,guide=null,inviteEl=null,lastPose='';
+let pos,origin,drag,hidden=false,ignoreTap=0,idle,roaming=false,rest,peek,following=false,guide=null,inviteEl=null,invitedThisVisit=false,lastPose='';
 const dim=()=>({w:fish.offsetWidth,h:fish.offsetHeight}),position=()=>pos;
 
 // ---- where she is ----
@@ -178,7 +178,7 @@ function ensurePanelOpen(side){
  if(dock.classList.contains('is-collapsed')||dock.classList.contains('collapsed')||dock.getBoundingClientRect().width<80)chev.click();
 }
 function dismissInvite(markSeen=true){
- if(markSeen)store.set('aq.met','1');
+ if(markSeen)invitedThisVisit=true;
  if(inviteEl){inviteEl.remove();inviteEl=null}
 }
 
@@ -323,8 +323,8 @@ const TOUR_STEPS=[
   pose:'curious',
   title:{en:'Graphics & Explore More',ar:'الجرافيك وباقي الأقسام'},
   text:{
-   en:'Tap Graphics anytime to pick your smoothness (Auto or levels 1–10—levels 6–7 feel silky on phones), and explore Overview & AI Lab up top!',
-   ar:'من أيقونة الجرافيك فوق تقدر تختار الدقة المناسبة لجهازك (أو Auto—و6 و7 ناعمين جدًا ع الموبايل)، واستكشف Overview وAI Lab من فوق!'
+   en:'Tap Graphics anytime to explore levels 1–10 (starts on 6; levels 5–8 switch instantly without reloading), and explore Overview & AI Lab up top!',
+   ar:'من أيقونة الجرافيك فوق تقدر تجرب الدرجات 1–10 بنفسك (بيبدأ على 6، و5–8 بيتغيروا فورًا من غير Loading)، واستكشف Overview وAI Lab من فوق!'
   },
   prepare(){ensureWorldDrawer(false);window.aqSheet?.()},
   focus:()=>$('#bar nav')||$('#graphics'),
@@ -528,14 +528,13 @@ reduced.addEventListener('change',reset);
 window.addEventListener('hashchange',()=>{if(!chat.hidden&&matchMedia('(max-width:950px)').matches)talk(false,true)});
 
 reset();motion.play(live()?'dive':'hello');
-// First visit to Live 3D gets one friendly bilingual tutorial invitation, never nagged again.
-if(!store.get('aq.met')){
- const invite=async()=>{
-  if(!live())return;
-  while(!document.body.classList.contains('ready'))await wait(250);
-  await wait(1400);
-  if(!live()||blocked()||!chat.hidden||store.get('aq.met'))return;
-  showWelcomeInvite();
- };
- invite();
-}
+// Show Nabda's friendly bilingual tour prompt on every visit to Live 3D.
+const invite=async()=>{
+ if(!live())return;
+ while(!document.body.classList.contains('ready'))await wait(250);
+ await wait(1200);
+ if(!live()||blocked()||!chat.hidden||invitedThisVisit)return;
+ invitedThisVisit=true;
+ showWelcomeInvite();
+};
+invite();

@@ -45,7 +45,7 @@ Ten progressive feature levels, set with **−** and **+**, tuned so phones step
 - **6–8 · Enhanced 3D:** Builds live on Fast 3D MSAA with zero reload — per-pixel lighting, underwater caustics and Fresnel glass (6); polished floor mirror, dynamic sun shadow and richer water (7); underwater sunbeam god-rays, 4-ray mirror and the AP-R2 sensor model (8).
 - **9–10 · Original:** The full PBR cinema renderer — **Original · Low** (9, shadows & bloom) and **Original · Full** (10, SSAO, SMAA, volumetric passes & 3K shadows) for flagship devices and PCs.
 
-**Auto** starts safely for each device, accepts 30 FPS comfortably on higher tiers, and steps down automatically if frame rate drops. **Save a picture** downloads the pond as you see it.
+Starts cleanly on **Level 6 (Enhanced · Lighting)** with zero surprise auto-reloads — tap any FPS suggestion or slide freely in **Graphics** (levels 5–8 switch instantly without reloading). **Save a Snapshot** downloads the pond as you see it.
 
 ### AI Lab
 

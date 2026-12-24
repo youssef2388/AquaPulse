@@ -7,7 +7,7 @@
 // The four-probe AP-R2 device loads on demand on Level 8+ (Enhanced Showcase & Original).
 import {va as merge, z as Matrix4, y as Vector3, G as Geometry, E as Attribute, H as Mesh,
   ia as Material, U as Canvas, r as Srgb} from "./chunk-T4JHROZJ.js";
-import {installXRayLens} from "./xray-lens.js?v=F";
+import {installXRayLens} from "./xray-lens.js?v=G";
 
 const patched = m => Object.prototype.hasOwnProperty.call(m, "onBeforeCompile");
 const signature = g => (g.index ? "i|" : "n|") + Object.keys(g.attributes).sort()
@@ -287,7 +287,7 @@ export function installProbe(scene) {
   function load() {
     if (rig.loading || rig.probe || rig.closed) return;
     rig.loading = true;
-    fetch("./assets/pond-probe.aqp?v=F").then(async response => {
+    fetch("./assets/pond-probe.aqp?v=G").then(async response => {
       if (!response.ok) throw Error("Missing pond probe");
       const {geo, art, tiles} = await unpack(response);
       if (rig.closed) return art.dispose();

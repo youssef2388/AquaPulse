@@ -19,7 +19,7 @@ export function lookup(t,oxygen,ph,cloud,dt=0,dOxygen=0,dPh=0){
   exact:c.every(x=>x[1])&&d.every(x=>x[1])
  };
 }
-export const loaded=fetch(new URL('./model-outputs.bin?v=F',import.meta.url)).then(async r=>{
+export const loaded=fetch(new URL('./model-outputs.bin?v=G',import.meta.url)).then(async r=>{
  if(!r.ok)throw Error('Saved answers '+r.status);
  data=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
  return true;

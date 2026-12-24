@@ -778,17 +778,21 @@ html[data-view="live"] #bar #nabda[data-moved]{
   box-shadow:0 0 0 2px rgba(207,237,121,.45),0 10px 26px rgba(2,14,20,.6)!important;
 }
 
-/* Fitted floating capsule around the 4 bottom mobile buttons */
+/* Fitted floating capsule around the 4 bottom mobile buttons (dynamic exact width!) */
 html[data-view="live"] body.ready #mobile{
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%);
+  left:0!important;
+  right:0!important;
+  margin-inline:auto!important;
+  transform:none!important;
   bottom:max(10px,env(safe-area-inset-bottom))!important;
-  width:fit-content!important;
+  width:max-content!important;
   max-width:calc(100vw - 16px)!important;
+  box-sizing:border-box!important;
   height:auto!important;
   padding:4px 5px!important;
   gap:4px!important;
+  flex-wrap:nowrap!important;
+  overflow:hidden!important;
   border-radius:999px!important;
   background:linear-gradient(165deg,rgba(10,33,44,.86),rgba(6,22,30,.90))!important;
   backdrop-filter:blur(18px) saturate(148%)!important;
@@ -798,7 +802,8 @@ html[data-view="live"] body.ready #mobile{
   pointer-events:auto!important;
 }
 html[data-view="live"] #mobile button{
-  flex:0 0 auto!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
   width:auto!important;
   max-width:none!important;
   height:38px!important;
@@ -813,6 +818,7 @@ html[data-view="live"] #mobile button{
   white-space:nowrap;
 }
 html[data-view="live"] #mobile :is([data-open=world],#cinema){
+  flex:0 0 38px!important;
   width:38px!important;
   padding:0!important;
 }
@@ -832,5 +838,43 @@ html[data-view="live"] #mobile #cinema[aria-pressed=true]{
 }
 @media(max-width:360px){
   html[data-view="live"] #mobile button{padding:0 9px!important;font-size:12px!important;height:36px!important;min-height:36px!important}
-  html[data-view="live"] #mobile :is([data-open=world],#cinema){width:36px!important}
+  html[data-view="live"] #mobile :is([data-open=world],#cinema){flex:0 0 36px!important;width:36px!important}
+}
+
+/* Graphics gentle nudge animation & helper tip */
+.gfx-tip{
+  margin:-4px 0 2px;
+  color:#9cc6d1;
+  font-size:12.5px;
+  line-height:1.4;
+}
+@keyframes aq-nudge-shake{
+  0%,100%{transform:translateX(0) rotate(0deg)}
+  14%{transform:translateX(-3px) rotate(-7deg)}
+  28%{transform:translateX(3px) rotate(7deg)}
+  42%{transform:translateX(-2.5px) rotate(-5deg)}
+  56%{transform:translateX(2.5px) rotate(5deg)}
+  72%{transform:translateX(-1px) rotate(-2deg)}
+}
+#bar #tools #graphics.aq-nudge{
+  animation:aq-nudge-shake .68s ease-in-out 2;
+  box-shadow:0 0 0 2px rgba(207,237,121,.75),0 0 18px rgba(207,237,121,.45)!important;
+}
+#notice #adjust{
+  background:linear-gradient(135deg,#cfed79,#a9ef9f)!important;
+  color:#08202a!important;
+  font-weight:650!important;
+  border-radius:999px!important;
+  padding:0 12px!important;
+  min-height:32px!important;
+  white-space:nowrap;
+}
+#notice #open-gfx{
+  background:rgba(165,237,241,.14)!important;
+  color:#dcfaff!important;
+  border:1px solid rgba(140,228,242,.28)!important;
+  border-radius:999px!important;
+  padding:0 11px!important;
+  min-height:32px!important;
+  white-space:nowrap;
 }
