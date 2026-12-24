@@ -1,7 +1,7 @@
 // The chat panel. Every answer is worked out in the browser.
 import {mind} from "./brain.js";
-import {lookup,loaded} from "../assets/outputs.js?v=C";
-import {r as limits,s as verdict} from "../assets/demo-v5.js?v=C";
+import {lookup,loaded} from "../assets/outputs.js?v=F";
+import {r as limits,s as verdict} from "../assets/demo-v5.js?v=F";
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Franco is Arabic written in Latin letters, so she answers it in Arabic.
 const FRANCO=/\b(eh|eih|leh|lih|leeh|ezay|ezzay|ana|enta|enty|enti|mesh|msh|kam|meen|mneen|feen|emta|3\w+|7\w+|5\w+|\w+[2357]\w+|b7bk|gamda?|gamed|ezayek|ezayak|2\w+|el|fe|dah?|dih?|ya|aywa|shokran|shkran|w\s|law|howa|heya|bas|tab|tyb|yaani|ya3ni|kaman|salam|ahlan|nokta|3ayez|3awez|motawater|izayak|gehaz|samak|bolti|bolty|maya|7arara|harara|3kara|7moda|mazra3a|mashro3|moshkela|mo4kela|eshta|bardo|brdo|3ash|shatra|ta7fa)\b/i;

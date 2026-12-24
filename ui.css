@@ -713,3 +713,124 @@ html[data-xray="on"] .twin-viewport canvas{filter:contrast(1.08) saturate(1.14)}
 #aq-xray-legend .xr-x:hover{background:rgba(255,255,255,.22)}
 html[data-xray="on"] .twin-stage canvas{filter:contrast(1.16) saturate(1.24) brightness(.87)}
 @media(max-width:640px){#aq-xray-legend .xr-bar{display:none}}
+
+/* ---- Live 3D Floating Pill-Group Bars (No Full-Width Backdrop) ---- */
+html[data-view="live"] #bar{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  pointer-events:none;
+}
+html[data-view="live"] #bar :is(#brand-box,nav,#tools){pointer-events:auto}
+html[data-view="live"] #brand{filter:drop-shadow(0 2px 8px rgba(2,14,22,.90))}
+
+/* Fitted capsule around the 3 navigation buttons (Live 3D · Overview · AI Lab) */
+html[data-view="live"] #bar nav{
+  background:linear-gradient(165deg,rgba(10,33,44,.84),rgba(6,22,30,.88))!important;
+  backdrop-filter:blur(18px) saturate(148%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(148%)!important;
+  border:1px solid rgba(148,232,244,.24)!important;
+  border-radius:999px!important;
+  padding:3px!important;
+  gap:2px;
+  box-shadow:0 8px 24px rgba(2,12,18,.46),inset 0 1px 0 rgba(200,248,255,.12)!important;
+}
+
+/* Fitted capsule around the 3 right tool buttons (Graphics · Fullscreen · Nabda) */
+html[data-view="live"] #bar #tools{
+  background:linear-gradient(165deg,rgba(10,33,44,.84),rgba(6,22,30,.88))!important;
+  backdrop-filter:blur(18px) saturate(148%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(148%)!important;
+  border:1px solid rgba(148,232,244,.24)!important;
+  border-radius:999px!important;
+  padding:3px 4px!important;
+  gap:3px!important;
+  box-shadow:0 8px 24px rgba(2,12,18,.46),inset 0 1px 0 rgba(200,248,255,.12)!important;
+}
+html[data-view="live"] #bar #tools button{
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+  width:38px;
+  height:36px;
+  min-height:36px;
+}
+html[data-view="live"] #bar #tools #graphics{width:42px}
+html[data-view="live"] #bar #tools button:hover{
+  background:rgba(165,237,241,.16)!important;
+  border-color:rgba(165,237,241,.32)!important;
+}
+html[data-view="live"] #bar #nabda{
+  width:40px!important;
+  background:radial-gradient(circle at 50% 45%,rgba(33,86,105,.62),rgba(13,40,52,.45))!important;
+  border:1px solid rgba(158,239,245,.34)!important;
+}
+html[data-view="live"] #bar #nabda:hover{
+  border-color:#cfed79!important;
+  box-shadow:0 0 0 2px rgba(207,237,121,.22)!important;
+}
+html[data-view="live"] #bar #nabda[data-moved]{
+  background:radial-gradient(circle at 50% 45%,rgba(22,64,80,.92),rgba(10,32,42,.92))!important;
+  border-color:rgba(207,237,121,.6)!important;
+  box-shadow:0 0 0 2px rgba(207,237,121,.45),0 10px 26px rgba(2,14,20,.6)!important;
+}
+
+/* Fitted floating capsule around the 4 bottom mobile buttons */
+html[data-view="live"] body.ready #mobile{
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%);
+  bottom:max(10px,env(safe-area-inset-bottom))!important;
+  width:fit-content!important;
+  max-width:calc(100vw - 16px)!important;
+  height:auto!important;
+  padding:4px 5px!important;
+  gap:4px!important;
+  border-radius:999px!important;
+  background:linear-gradient(165deg,rgba(10,33,44,.86),rgba(6,22,30,.90))!important;
+  backdrop-filter:blur(18px) saturate(148%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(148%)!important;
+  border:1px solid rgba(148,232,244,.24)!important;
+  box-shadow:0 10px 28px rgba(2,12,18,.52),inset 0 1px 0 rgba(200,248,255,.12)!important;
+  pointer-events:auto!important;
+}
+html[data-view="live"] #mobile button{
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  height:38px!important;
+  min-height:38px!important;
+  padding:0 12px!important;
+  border-radius:999px!important;
+  background:rgba(165,237,241,.07)!important;
+  border:1px solid rgba(148,232,244,.14)!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  color:#e2fbff!important;
+  white-space:nowrap;
+}
+html[data-view="live"] #mobile :is([data-open=world],#cinema){
+  width:38px!important;
+  padding:0!important;
+}
+html[data-view="live"] #mobile button:hover{
+  background:rgba(165,237,241,.18)!important;
+  border-color:rgba(165,237,241,.36)!important;
+}
+html[data-view="live"] #mobile button[aria-expanded=true],
+html[data-view="live"] #mobile #cinema[aria-pressed=true]{
+  background:linear-gradient(135deg,#b5f3f7,#cfed79)!important;
+  color:#08202a!important;
+  border-color:#e8f9b0!important;
+  box-shadow:0 0 14px rgba(207,237,121,.34)!important;
+}
+@media(max-width:950px),(max-height:540px){
+  #brand-box .brand-pulse{display:none}
+}
+@media(max-width:360px){
+  html[data-view="live"] #mobile button{padding:0 9px!important;font-size:12px!important;height:36px!important;min-height:36px!important}
+  html[data-view="live"] #mobile :is([data-open=world],#cinema){width:36px!important}
+}

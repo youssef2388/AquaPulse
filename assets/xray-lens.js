@@ -166,7 +166,10 @@ const FISH_FRAG = `
   }
 `;
 
-export function installXRayLens(scene) {
+export function installXRayLens(scene, layer = 1) {
+  const wasOn = !!window.__aqXRay?.on;
+  window.__aqXRay?.dispose?.();
+
   const group = new Group();
   group.name = "AquaPulseThermalXRay";
   group.visible = false;
@@ -178,66 +181,72 @@ export function installXRayLens(scene) {
     uAerator: { value: 0.45 }
   };
 
+  const volGeo = new BoxGeometry(3.17, 1.05, 1.57);
   const volMat = new ShaderMaterial({
     uniforms, vertexShader: VOL_VERT, fragmentShader: VOL_FRAG,
     transparent: true, depthWrite: false, side: DOUBLE, blending: ADDITIVE
   });
-  const volMesh = new Mesh(new BoxGeometry(3.17, 1.05, 1.57), volMat);
+  const volMesh = new Mesh(volGeo, volMat);
   volMesh.position.set(0, 0.565, 0);
   volMesh.renderOrder = 30;
-  volMesh.layers.set(1);
+  volMesh.layers.set(layer);
   group.add(volMesh);
 
+  const surfGeo = new PlaneGeometry(3.16, 1.56, 36, 18);
   const surfMat = new ShaderMaterial({
     uniforms, vertexShader: SURF_VERT, fragmentShader: SURF_FRAG,
     transparent: true, depthWrite: false, side: DOUBLE, blending: ADDITIVE
   });
-  const surfMesh = new Mesh(new PlaneGeometry(3.16, 1.56, 36, 18), surfMat);
+  const surfMesh = new Mesh(surfGeo, surfMat);
   surfMesh.rotation.x = -Math.PI / 2;
   surfMesh.position.set(0, 1.095, 0);
   surfMesh.renderOrder = 32;
-  surfMesh.layers.set(1);
+  surfMesh.layers.set(layer);
   group.add(surfMesh);
 
+  const vortGeo = new CylinderGeometry(0.44, 0.13, 0.78, 28, 1, true);
   const vortMat = new ShaderMaterial({
     uniforms, vertexShader: VORTEX_VERT, fragmentShader: VORTEX_FRAG,
     transparent: true, depthWrite: false, side: DOUBLE, blending: ADDITIVE
   });
-  const vortMesh = new Mesh(new CylinderGeometry(0.44, 0.13, 0.78, 28, 1, true), vortMat);
+  const vortMesh = new Mesh(vortGeo, vortMat);
   vortMesh.position.set(1.12, 0.70, 0);
   vortMesh.renderOrder = 33;
-  vortMesh.layers.set(1);
+  vortMesh.layers.set(layer);
   group.add(vortMesh);
 
+  const ringGeos = [];
   const ringMeshes = [0, 1].map(i => {
-    const rm = new Mesh(new RingGeometry(0.18 + i * 0.20, 0.25 + i * 0.22, 32), vortMat);
+    const rg = new RingGeometry(0.18 + i * 0.20, 0.25 + i * 0.22, 32);
+    ringGeos.push(rg);
+    const rm = new Mesh(rg, vortMat);
     rm.rotation.x = -Math.PI / 2;
     rm.position.set(1.12, 1.06 - i * 0.22, 0);
     rm.renderOrder = 33;
-    rm.layers.set(1);
+    rm.layers.set(layer);
     group.add(rm);
     return rm;
   });
 
-  let fishSource = null, fishAura = null;
+  let fishSource = null, fishAura = null, fishMat = null;
   scene.traverse(o => {
     if (!fishSource && o.isInstancedMesh && o.count === 24) fishSource = o;
   });
   if (fishSource) {
-    const fishMat = new ShaderMaterial({
+    fishMat = new ShaderMaterial({
       uniforms, vertexShader: FISH_VERT, fragmentShader: FISH_FRAG,
       transparent: true, depthWrite: false, blending: ADDITIVE
     });
     fishAura = new InstancedMesh(fishSource.geometry, fishMat, fishSource.count);
     fishAura.frustumCulled = false;
     fishAura.renderOrder = 34;
-    fishAura.layers.set(1);
+    fishAura.layers.set(layer);
     group.add(fishAura);
   }
 
-  // Keep on Layer 1 (overlay pass) & detached from scene while OFF so CubeCamera env captures
-  // and main-pass shaders can NEVER see or bake any X-Ray color into glass or cabinet reflections.
-  group.layers.set(1);
+  // Keep on overlay layer (1 on Original PBR, 0 on single-pass mobile renderer) & detached while OFF
+  // so env captures and main-pass shaders never see any X-Ray color when disabled.
+  group.layers.set(layer);
 
   let legend = document.getElementById("aq-xray-legend");
   if (!legend) {
@@ -291,6 +300,7 @@ export function installXRayLens(scene) {
     });
 
     if (fishSource && fishAura && fishSource.instanceMatrix?.array) {
+      if (fishAura.geometry !== fishSource.geometry) fishAura.geometry = fishSource.geometry;
       fishAura.instanceMatrix.array.set(fishSource.instanceMatrix.array);
       fishAura.instanceMatrix.needsUpdate = true;
       fishAura.position.copy(fishSource.position);
@@ -303,9 +313,11 @@ export function installXRayLens(scene) {
     raf = requestAnimationFrame(tick);
   }
 
+  let disposed = false;
   const api = {
     get on() { return on; },
     set(next) {
+      if (disposed) return false;
       const val = !!next;
       if (val === on) return on;
       on = val;
@@ -325,7 +337,20 @@ export function installXRayLens(scene) {
       window.dispatchEvent(new CustomEvent("aq:xray", { detail: on }));
       return on;
     },
-    toggle() { return api.set(!on); }
+    toggle() { return api.set(!on); },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      on = false;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      group.removeFromParent();
+      volGeo.dispose(); volMat.dispose();
+      surfGeo.dispose(); surfMat.dispose();
+      vortGeo.dispose(); vortMat.dispose();
+      for (const rg of ringGeos) rg.dispose();
+      fishMat?.dispose();
+      if (window.__aqXRay === api) delete window.__aqXRay;
+    }
   };
 
   window.__aqXRay = api;
@@ -340,7 +365,12 @@ export function installXRayLens(scene) {
       e.preventDefault();
       window.__aqXRay?.toggle();
     }, true);
-    window.addEventListener("hashchange", syncUI);
+    window.addEventListener("hashchange", () => {
+      const active = !!window.__aqXRay?.on;
+      legend.hidden = !active || (document.documentElement.dataset.view || "live") !== "live";
+    });
   }
+  if (wasOn) api.set(true);
+  else syncUI();
   return api;
 }
