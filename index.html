@@ -2,9 +2,9 @@
 <html lang="en" data-quality="high" data-view="live">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e2631"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1f28"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>AquaPulse • Live pond</title>
-<link rel="icon" href="./assets/icons/tilapia.svg"><link rel="stylesheet" href="ui.css?v=E">
+<link rel="icon" href="./assets/icons/tilapia.svg"><link rel="stylesheet" href="ui.css?v=D">
 <meta name="description" content="Explore a 3D tilapia pond, move four water readings and see what three trained models answer about the next three hours.">
 <meta property="og:title" content="AquaPulse · AI for tilapia ponds">
 <meta property="og:description" content="Explore three machine learning models for pond health, survival and early warning in an interactive 3D simulation.">
@@ -15,11 +15,15 @@
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <header id="bar">
-<img id="brand" src="./assets/brand/aquapulse-wordmark.svg" alt="AquaPulse">
-<nav aria-label="Views"><a href="#live"><i></i>Live 3D</a><a href="#overview">Overview</a><a href="#ai">AI Lab</a></nav>
+<div id="brand-box"><span class="brand-pulse" aria-hidden="true"></span><img id="brand" src="./assets/brand/aquapulse-wordmark.svg" alt="AquaPulse"></div>
+<nav aria-label="Views">
+<a href="#live"><i></i>Live 3D</a>
+<a href="#overview"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7" rx="1.8"/><rect x="13.5" y="4" width="7.5" height="4.5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="9" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="6.5" rx="1.8"/></svg>Overview</a>
+<a href="#ai"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m0 10v4M4.9 7.5l3.5 2m7.2 5 3.5 2M19.1 7.5l-3.5 2m-7.2 5-3.5 2"/><circle cx="12" cy="12" r="3.4"/></svg>AI Lab</a>
+</nav>
 <div id="tools">
-<button id="graphics" title="Graphics & performance" aria-label="Graphics & performance"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="3"/><path d="m3 15 6-6 5 5 3-3 5 5M9 21h6M12 18v3"/><circle cx="16" cy="7" r="1"/></svg></button>
-<button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="graphics" title="Graphics & performance" aria-label="Graphics & performance"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 12h4m4 0h8M4 17h12m4 0h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span id="gfx-lvl" aria-hidden="true">6</span></button>
+<button id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 <button id="nabda" title="Nabda • نبضة" aria-label="Ask Nabda • نبضة" aria-expanded="false" aria-controls="nabda-chat">      <svg viewBox="0 0 80 58" aria-hidden="true">
         <g class="swim"><g class="face" fill="#9eeff5">
           <path class="tail" d="M46 29Q57 21 69 16C79 12 73 24 73 29S79 46 69 42Q57 37 46 29Z"/>
@@ -41,9 +45,9 @@
 <div id="root"></div>
 <div id="loading" role="status"><img src="./assets/brand/compact-a-mark.svg" alt=""><span>Preparing AquaPulse · AI & 3D…</span><div hidden><a href="#overview">Overview</a> <button onclick="location.reload()">Retry</button></div></div>
 <div id="mobile">
-<button data-open="world" aria-label="World" title="World"><svg viewBox="0 0 24 24"><path d="m10 2-.5 2.4L7 5.5 4.8 4.3 2.6 8l1.9 1.8v4.4L2.6 16l2.2 3.7L7 18.5l2.5 1.1L10 22h4l.5-2.4 2.5-1.1 2.2 1.2 2.2-3.7-1.9-1.8V9.8L21.4 8l-2.2-3.7L17 5.5l-2.5-1.1L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg></button><button data-open="left"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span id="health">Health</span></button>
+<button data-open="world" aria-label="World & Camera" title="World & Camera"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5a12 12 0 0 1 0 17M12 3.5a12 12 0 0 0 0 17"/></svg></button><button data-open="left"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span id="health">Health</span></button>
 <button data-open="right"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Controls</button>
-<button id="cinema" aria-label="Cinematic tour (V)" title="Cinematic tour (V)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM3 10 2 6l18-4 1 4zM7 5l4 3m2-4 4 3"/><path d="m10 13 4 2-4 2z" fill="currentColor"/></svg></button>
+<button id="cinema" aria-label="Cinematic tour (V)" title="Cinematic tour (V)" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2.5"/><path d="m17 10 4-2.5v9L17 14"/><circle cx="8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
 </div>
 <main id="lab">
 <header class="lab-head">
@@ -60,7 +64,7 @@
 <div id="lab-sliders"></div>
 <h3>In the last hour</h3>
 <div id="lab-turns"></div>
-<div class="lab-row"><button id="lab-send">See it in Live 3D</button><button id="lab-read">Use the pond’s readings</button></div>
+<div class="lab-row"><button id="lab-send"><svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>See it in Live 3D</button><button id="lab-read"><svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M17.5 3.5v3.6h-3.6M6.5 20.5v-3.6h3.6"/></svg>Use the pond’s readings</button></div>
 </div>
 <div class="lab-card" id="lab-answers" aria-live="polite">
 <h2>What the models say</h2>
@@ -78,7 +82,7 @@
 </section>
 
 <section class="lab-card lab-game" id="ai-game">
-<div><h2>Can you read a pond like the model?</h2><p>Five ponds. Will each one be at risk in three hours?</p></div>
+<div><div class="kicker">Interactive challenge</div><h2>Can you read a pond like the model?</h2><p>Five ponds. Will each one be at risk in three hours?</p></div>
 <div id="game"></div>
 </section>
 
@@ -117,28 +121,32 @@
 
 <section id="ai-team">
 <h2>Project team</h2>
-<ul><li><img loading="lazy" src="media/team/team5.webp" width="40" height="40" alt="">Youssef El-Rayes</li><li><img loading="lazy" src="media/team/team4.webp" width="40" height="40" alt="">Mohamed Sherif</li><li><img loading="lazy" src="media/team/team2.webp" width="40" height="40" alt="">Abdallah Mohamed</li><li><img loading="lazy" src="media/team/team3.webp" width="40" height="40" alt="">Ahmed El-Alfy</li><li><img loading="lazy" src="media/team/team1.webp" width="40" height="40" alt="">Ahmed Khalifa</li></ul>
+<ul><li><img loading="lazy" src="media/team/team5.webp?v=2" width="40" height="40" alt="">Youssef El-Rayes</li><li><img loading="lazy" src="media/team/team4.webp?v=2" width="40" height="40" alt="">Mohamed Sherif</li><li><img loading="lazy" src="media/team/team2.webp?v=2" width="40" height="40" alt="">Abdallah Mohamed</li><li><img loading="lazy" src="media/team/team3.webp?v=2" width="40" height="40" alt="">Ahmed El-Alfy</li><li><img loading="lazy" src="media/team/team1.webp?v=2" width="40" height="40" alt="">Ahmed Khalifa</li></ul>
 <div class="kicker">Supervised by</div><ul class="supervisors"><li><img loading="lazy" src="media/team/lamiaa.webp" width="40" height="40" alt="">Dr. Lamiaa Menshawy</li><li><img loading="lazy" src="media/team/amal.webp" width="40" height="40" alt="">Eng. Amal Yasser</li></ul>
 </section>
 <footer class="lab-foot">Everything on this page runs in your browser with saved answers from the trained models. These are simulated readings for demonstration, not advice for operating a real pond.</footer>
 </main>
-<dialog id="settings" aria-label="Graphics"><header>Graphics<button data-close aria-label="Close">×</button></header>
+<dialog id="settings" aria-label="Graphics"><header><span>Graphics & Performance</span><button data-close aria-label="Close">×</button></header>
 <div class="inner">
 <div class="pair"><output id="preset" for="detail"></output><span id="word"></span><span id="stats"></span></div>
-<div class="steps"><button id="less" aria-label="Less detail">−</button><input type="range" id="detail" min="1" max="10" step="1" value="8" aria-label="Graphics detail"><button id="plus" aria-label="More detail">+</button></div>
+<div class="steps"><button id="less" aria-label="Less detail">−</button><input type="range" id="detail" min="1" max="10" step="1" value="6" aria-label="Graphics detail"><button id="plus" aria-label="More detail">+</button></div>
 <div id="picture"></div>
-<button id="auto" aria-pressed="false"><b>Auto</b><span>Finds the best level this device can run smoothly</span></button>
-<button id="photo"><b>Save a picture</b><span>Downloads the pond as you see it now</span></button>
+<button id="xray-toggle" aria-pressed="false">
+  <span class="xr-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><b>Thermal &amp; O₂ X-Ray</b><em class="xr-state">OFF</em></span>
+  <span>Reveals water heat layers, aerator O₂ vortex &amp; fish stress aura</span>
+</button>
+<button id="auto" aria-pressed="false"><b>Auto Quality</b><span>Adapts smoothly to keep high FPS on your device</span></button>
+<button id="photo"><b>Save a Snapshot</b><span>Downloads the 3D pond exactly as you see it now</span></button>
 </div></dialog>
 <section id="nabda-chat" role="region" aria-label="Nabda" hidden>
-<header><b>Nabda</b><button id="lang">عربي</button><button id="sound" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button><button id="nabda-close" aria-label="Close">×</button></header>
+<header><b>Nabda</b><button id="nabda-tour-btn" title="Guided 3D Tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-1.9 4.7-4.7 1.9 1.9-4.7z"/></svg><span>Tour</span></button><button id="lang">عربي</button><button id="sound" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button><button id="nabda-close" aria-label="Close">×</button></header>
 <div id="nabda-log" role="log" aria-live="polite" tabindex="0"></div>
 <div id="nabda-chips"></div>
 <form autocomplete="off"><input type="text" dir="auto" maxlength="240" enterkeyhint="send" spellcheck="false" aria-label="Message to Nabda"><button aria-label="Send">↑</button></form>
 </section>
 <div id="notice" hidden role="status"><span></span><button id="adjust">Graphics</button><button aria-label="Dismiss">×</button></div>
-<script defer src="ui.js?v=E"></script>
-<script type="module" src="app.js?v=E"></script>
-<script type="module" src="lab.js?v=E"></script>
-<script type="module" src="nabda/nabda.js?v=E"></script>
+<script defer src="ui.js?v=D"></script>
+<script type="module" src="app.js?v=C"></script>
+<script type="module" src="lab.js?v=D"></script>
+<script type="module" src="nabda/nabda.js?v=D"></script>
 </body></html>

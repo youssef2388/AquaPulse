@@ -1,5 +1,5 @@
 // AI Lab: move the water, read what the trained models answered.
-import {lookup,loaded} from "./assets/outputs.js?v=E";
+import {lookup,loaded} from "./assets/outputs.js?v=C";
 const $=s=>document.querySelector(s),lab=$('#lab');
 const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 // key, label, unit, lowest, highest, step, digits, trained from, trained to
@@ -32,10 +32,15 @@ function plot(){
  const W=Math.max(260,chart.clientWidth||520),H=190,L=38,R=14,T=14,B=30,x=t=>L+(t-FROM)/(TO-FROM)*(W-L-R),y=r=>T+(1-r)*(H-T-B);
  const pts=Array.from({length:20},(_,i)=>{const t=+(FROM+i*.1).toFixed(1);return [t,ask({...now,t}).risk]});
  const s=svg('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Risk in three hours from 26.5 to 28.4 °C: '+pts.filter((_,i)=>i%4===0).map(([t,r])=>t+' °C '+percent(r)).join(', ')});
+ const defs=svg('defs'),grad=svg('linearGradient',{id:'aq-risk-fill',x1:'0',y1:'0',x2:'0',y2:'1'});
+ grad.append(svg('stop',{offset:'0%','stop-color':'#5ce1f0','stop-opacity':'.34'}),svg('stop',{offset:'100%','stop-color':'#5ce1f0','stop-opacity':'0'}));
+ defs.append(grad);s.append(defs);
  for(const r of [0,.5,1])s.append(svg('line',{x1:L,x2:W-R,y1:y(r),y2:y(r),class:r===.5?'half':'grid'}),svg('text',{x:L-8,y:y(r)+4,'text-anchor':'end'},r*100+'%'));
  for(const t of [26.5,27,27.5,28,28.4])s.append(svg('text',{x:x(t),y:H-9,'text-anchor':t===28.4?'end':t===26.5?'start':'middle'},t===28.4?t+' °C':t));
  s.append(svg('text',{x:L+6,y:y(.5)-6,class:'soft'},'warning from 50%'));
- s.append(svg('path',{class:'line',d:pts.map(([t,r],i)=>(i?'L':'M')+x(t).toFixed(1)+' '+y(r).toFixed(1)).join('')}));
+ const lineD=pts.map(([t,r],i)=>(i?'L':'M')+x(t).toFixed(1)+' '+y(r).toFixed(1)).join('');
+ s.append(svg('path',{class:'area',d:lineD+`L${x(TO).toFixed(1)} ${y(0).toFixed(1)}L${x(FROM).toFixed(1)} ${y(0).toFixed(1)}Z`}));
+ s.append(svg('path',{class:'line',d:lineD}));
  const show=(t,cls)=>{const r=ask({...now,t}).risk,at=Math.max(FROM,Math.min(TO,t));s.append(svg('line',{x1:x(at),x2:x(at),y1:T,y2:H-B,class:'cross'}),svg('circle',{cx:x(at),cy:y(r),r:cls==='here'?6:5,class:cls}))};
  show(now.t,'here');
  if(hover!==null&&hover!==now.t){
