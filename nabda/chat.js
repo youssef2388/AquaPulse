@@ -6,10 +6,17 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Franco is Arabic written in Latin letters, so she answers it in Arabic.
 const FRANCO=/\b(eh|eih|leh|lih|leeh|ezay|ezzay|ana|enta|enty|enti|mesh|msh|kam|meen|mneen|feen|emta|3\w+|7\w+|5\w+|\w+[2357]\w+|b7bk|gamda?|gamed|ezayek|ezayak|2\w+|el|fe|dah?|dih?|ya|aywa|shokran|shkran|w\s|law|howa|heya|bas|tab|tyb|yaani|ya3ni|kaman|salam|ahlan|nokta|3ayez|3awez|motawater|izayak|gehaz|samak|bolti|bolty|maya|7arara|harara|3kara|7moda|mazra3a|mashro3|moshkela|mo4kela|eshta|bardo|brdo|3ash|shatra|ta7fa)\b/i;
 const arabic=text=>/[\u0600-\u06ff]/.test(text);
+// A plain number, with or without its unit, says nothing about the language: 29, 7.2, 28c, 5mg/l, 24h, 2nd.
+const NUMBERS=/\b\d+(?:[.,:]\d+)*(?:\s?°)?(?:mg\/l|mg|ntu|ppm|cm|mm|km|kg|hrs?|st|nd|rd|th|[cfhmgvxks%])?(?!\w)/gi;
+// "tab" and "law" are also English words, so beside plain English they are not Franco.
+const EITHER=/\b(tab|law|fe|bas|maya)\b/gi;
+const ENGLISH=/\b(the|is|are|was|does|do|did|what|what's|which|who|when|where|why|how|open|show|go|close|switch|can|could|should|would|will|a|an|of|to|in|on|for|and|with|this|that|you|your|my|please|about|from)\b/i;
 export function languageOf(text,now){
   if(arabic(text))return "ar";
+  text=text.replace(/\b(ap-?r2|esp32|o2|h2o|nh3|r2|3d|3h)\b/gi," sensor ").replace(NUMBERS," ");
   if(!/[a-z]/i.test(text))return now;
-  return FRANCO.test(text.replace(/\b(ap-?r2|esp32|o2|h2o|nh3|r2|3d|3h)\b/gi,""))?"ar":"en";
+  if(ENGLISH.test(text))text=text.replace(EITHER," ");
+  return FRANCO.test(text)?"ar":"en";
 }
 const NAMES={temperature:["temperature","الحرارة"],dissolved_oxygen:["oxygen","الأكسجين"],ph:["pH","الحموضة"],turbidity:["turbidity","العكارة"]};
 const TRAINED={temperature:[26.5,28.35],dissolved_oxygen:[6.34,7.89],ph:[7.34,7.98],turbidity:[2.79,3.98]};
@@ -33,7 +40,7 @@ function whatIf(v,ar){
   const lines=[ar?`جرّبت ${list}. الحالة دلوقتي: ${{STABLE:"مستقرة",CRITICAL:"خطر شديد"}[see.now]||"خطر"}، والبقاء حوالي ${see.survival}%، وبعد تلات ساعات: ${see.later?"خطر متوقع":"أمان"}.`
     :`I tried ${list}. Now: ${{STABLE:"stable",CRITICAL:"critical"}[see.now]||"at risk"}. Survival is about ${see.survival}%. In three hours: ${see.later?"risk expected":"safe"}.`];
   const tips=[],tip=(en,a)=>tips.push(ar?a:en);
-  if(base.temperature>28)tip("Cool it: change part of the water and add shade.","برّدها: غيّر جزء من المية واعمل ضل.");
+  if(base.temperature>28)tip("In our data, above 28 counts as risk. Keep the aerators on and watch it.","في بياناتنا، فوق 28 بتتحسب خطر. شغّل البدّالات وتابعها.");
   if(base.temperature<24)tip("That is cold for tilapia. They will eat less.","ده بارد على البلطي، وهياكل أقل.");
   if(base.dissolved_oxygen<5)tip("Oxygen under 5 is low. Start aeration and stop feeding.","أكسجين أقل من 5 قليل. شغّل البدّالات ووقّف الأكل.");
   if(base.ph<6.8||base.ph>8.5)tip("pH is out of the comfortable range, 6.8 to 8.5.","الحموضة برّه النطاق المريح، من 6.8 لـ8.5.");

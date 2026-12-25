@@ -89,9 +89,9 @@
 <section id="ai-learn">
 <h2>How it learned</h2>
 <ol class="lab-steps">
-<li><b>4,383 hours</b>One reading every hour, January to July 2024: temperature, oxygen, pH and turbidity.</li>
+<li><b>4,383 rows</b>One row for every hour, January to July 2024, built from 360 different readings of temperature, oxygen, pH and turbidity.</li>
 <li><b>Hide the answers</b>We removed the columns that revealed the result, so the models had to read the water.</li>
-<li><b>80 / 20</b>They learned from 80% of the hours. The other 20% stayed hidden for the test.</li>
+<li><b>80 / 20</b>They learned from 80% of the rows and were tested on the other 20%. Most test rows repeat a training row.</li>
 <li><b>Look three hours on</b>Each hour was matched with what happened three hours later, plus how the water had just moved.</li>
 </ol>
 <div class="lab-models">
@@ -102,14 +102,15 @@
 </section>
 
 <section id="ai-tests">
-<h2>Results on hidden hours</h2>
+<h2>Results on a random split</h2>
 <div class="lab-models">
-<article class="lab-card"><small>Model 1 · Current status</small><div class="big">100%</div><p>877 of 877 hidden readings correct.</p>
-<table aria-label="Model 1, current pond status, 877 test readings"><thead><tr><th scope="col">Actual ↓</th><th scope="col">At risk</th><th scope="col">Stable</th></tr></thead><tbody><tr><th scope="row">At risk</th><td>141</td><td>0</td></tr><tr><th scope="row">Stable</th><td>0</td><td>736</td></tr></tbody></table></article>
-<article class="lab-card"><small>Model 2 · Survival estimate</small><div class="big">0.99988</div><p>R² against the dataset labels, with a mean absolute error of 0.0014 percentage points.</p></article>
-<article class="lab-card"><small>Model 3 · Three hours ahead</small><div class="big">141 / 141</div><p>It caught every at-risk hour. 875 of 876 answers were correct (99.89%), with one false alarm.</p></article>
+<article class="lab-card"><small>Model 1 · Current status</small><div class="big">100%</div><p>877 of 877 test rows correct. The label itself is “above 28 °C”.</p>
+<table aria-label="Model 1, current pond status, 877 test rows"><thead><tr><th scope="col">Actual ↓</th><th scope="col">At risk</th><th scope="col">Stable</th></tr></thead><tbody><tr><th scope="row">At risk</th><td>141</td><td>0</td></tr><tr><th scope="row">Stable</th><td>0</td><td>736</td></tr></tbody></table></article>
+<article class="lab-card"><small>Model 2 · Survival estimate</small><div class="big">0.99988</div><p>R² against the dataset labels, with a mean absolute error of 0.0014 percentage points. With a whole month held out, R² falls to -1.31.</p></article>
+<article class="lab-card"><small>Model 3 · Three hours ahead</small><div class="big">141 / 141</div><p>It caught every at-risk hour. 875 of 876 answers were correct (99.89%), with one false alarm. Always answering “no change” gets 99.77%.</p></article>
 </div>
-<aside><b>Read these with care.</b> The final fifth of the time series had no at-risk hours, so we used a stratified random split. Neighbouring hours look alike, and the risk label follows one temperature line. Performance on new ponds and future seasons still needs a field trial.</aside>
+<aside><b>Read these with care.</b> The final fifth of the time series had no at-risk hours, so we used a stratified random split. The file repeats its readings, so 792 of the 877 test rows also appear in training, and the risk label follows one temperature line. These scores show the code works. They are not field accuracy, and new ponds and seasons still need a trial.</aside>
+<aside><b>Data.</b> Downloaded from Kaggle. Original authors: Baena-Navarro, Carriazo-Regino and Torres-Hoyos, <a href="https://doi.org/10.17632/3g2b4sh65m.1" target="_blank" rel="noopener">Mendeley Data</a>, from ponds in Montería, Colombia (CC BY 4.0).</aside>
 </section>
 
 <section id="ai-future" class="lab-card lab-device">

@@ -4,7 +4,7 @@
 
 [![AquaPulse presentation cover with the project team and supervisors](media/aquapulse-presentation.png)](https://youssef2388.github.io/AquaPulse/#live)
 
-Can a model flag risk in a tilapia pond three hours in advance? Our AI course project used 4,383 hourly observations of water temperature, dissolved oxygen, pH and turbidity. The 3D simulation lets you explore what the readings mean. Open **AI Lab**, move the temperature from 28.0°C to 28.1°C and watch the three answers change.
+Can a model flag risk in a tilapia pond three hours in advance? Our AI course project used a public dataset of 4,383 hourly rows of water temperature, dissolved oxygen, pH and turbidity. They hold 360 different readings: six monthly levels joined by straight lines. The 3D simulation lets you explore what the readings mean. Open **AI Lab**, move the temperature from 28.0°C to 28.1°C and watch the three answers change.
 
 ### From water readings to the 3D pond
 
@@ -20,13 +20,19 @@ The left side shows how we evaluated the models offline. On the right, the brows
 
 ### Evaluation on the project dataset
 
-| Task | Model | Held-out results |
+| Task | Model | Random split results |
 | --- | --- | --- |
-| 1 · Current pond status | Decision tree classifier | 100% accuracy on 877 readings (141 at risk and 736 stable) |
-| 2 · Estimated survival | Random forest regressor | R² = 0.99988, mean absolute error of 0.0014 percentage points |
-| 3 · Risk three hours ahead | Random forest classifier | 99.89% accuracy (875/876), 100% at-risk recall (141/141) |
+| 1 · Current pond status | Decision tree classifier | 100% on 877 rows (141 at risk and 736 stable), because the label is the rule “temperature above 28 °C” |
+| 2 · Estimated survival | Random forest regressor | R² = 0.99988 and a mean absolute error of 0.0014 percentage points. With a whole month held out, R² is -1.31 |
+| 3 · Risk three hours ahead | Random forest classifier | 99.89% accuracy (875/876), 100% at-risk recall (141/141). Always answering “no change” gives 99.77% |
 
-We excluded target-revealing columns and compared four classifiers for current status. For the forecast, we added hourly changes and aligned each example with the label three hours later. We used 80/20 random splits, stratified for classification, because the last fifth of the time series contained no at-risk examples. Nearby readings may be similar. These scores describe the split we tested. Performance on future seasons and new farms still needs field validation.
+We excluded target-revealing columns and compared four classifiers for current status. For the forecast, we added hourly changes and aligned each example with the label three hours later. We used 80/20 random splits, stratified for classification, because the last fifth of the time series contained no at-risk examples. Most test rows are exact repeats of training rows (792 of 877 for Model 1), so these scores show that the code works. They are not evidence of field accuracy. Future seasons and new farms still need field validation.
+
+### Data source
+
+We downloaded the dataset from Kaggle. The original authors published it on Mendeley Data:
+
+Baena-Navarro R., Carriazo-Regino Y., Torres-Hoyos F. (2024). IoT Monitoring Dataset of Water Quality and Tilapia (Oreochromis niloticus) Health in Aquaculture Ponds in Montería, Colombia (2024). Mendeley Data, V1. https://doi.org/10.17632/3g2b4sh65m.1 (CC BY 4.0)
 
 ### Try a scenario
 

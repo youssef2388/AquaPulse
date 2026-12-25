@@ -45,7 +45,7 @@ export const WORDS = {
   DISEASE: "disease diseases sick illness bacteria parasite virus infection fungus مرض امراض مريض بكتيريا طفيليات فيروس عدوى فطريات عيان marad amrad",
   // ---- data
   DATA: "data dataset datset datasets database excel csv table records_set بيانات داتا الداتا داتاست البيانات ملف جدول قاعدة_بيانات byanat bayanat dataa",
-  SOURCE: "source from kaggle origin public collected collect مصدر منين كاجل جبتوا جبتوها جايه جمعتوا اتجمعت masdar mnen mneen menen",
+  SOURCE: "source from kaggle mendeley colombia مندلي كولومبيا origin public collected collect مصدر منين كاجل جبتوا جبتوها جايه جمعتوا اتجمعت masdar mnen mneen menen",
   ROWS: "row rows record records reading readings sample samples hour hours hourly صف صفوف سطر قراءه قراءات قرايات سجل ساعات ساعه عينات عيناتنا sefof 2era2at 3ayenat sa3at",
   COLUMNS: "column columns feature features input inputs variable variables attribute عمود اعمده مدخلات خصائص متغير متغيرات فيتشر فيتشرز 3amod a3meda mod5alat",
   MISSING: "missing null nulls nan empty duplicate duplicates corrupted ناقص ناقصه فاضي مفقوده مكرر مكرره تكرار بايظه na2es mokarar",

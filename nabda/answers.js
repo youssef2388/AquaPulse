@@ -15,7 +15,7 @@ export const ANSWERS = [
  ],
  jen:["Think of it as a doctor who never leaves the pond.","The fish would sign up themselves, but, you know, no thumbs.","24/7 pond watch, zero coffee breaks."],
  jar:["اعتبره دكتور مقيم في الحوض ومبيطلبش إجازة.","السمك كان هيشترك بنفسه، بس معندوش موبايل.","مراقبة 24 ساعة من غير ما ينام ولا يشرب شاي."],
- more:["Today it is a working offline system tested on 4,383 recorded hours. The AP-R2 device itself is an engineering design, and the next step is a monitoring trial on a real farm.","دلوقتي هو نظام شغال من غير نت، ومتجرّب على 4383 ساعة متسجلة. الجهاز نفسه لسه تصميم هندسي، والخطوة الجاية تجربة مراقبة في مزرعة حقيقية."]},
+ more:["Today it is a working offline system tested on a public file of 4,383 hourly rows. The AP-R2 device itself is an engineering design, and the next step is a monitoring trial on a real farm.","دلوقتي هو نظام شغال من غير نت، ومتجرّب على ملف منشور فيه 4383 صف. الجهاز نفسه لسه تصميم هندسي، والخطوة الجاية تجربة مراقبة في مزرعة حقيقية."]},
 
 {id:"projectname",k:["PROJECT+NAMEWORD","NAMEWORD+PROJECT+WHY","NABDA+NAMEWORD+WHY"],
  en:[
@@ -133,14 +133,14 @@ export const ANSWERS = [
 
 {id:"temperature",k:["TEMPERATURE+FISH+HOWMANY","TEMPERATURE+TILAPIA","TEMPERATURE+FISH","TEMPERATURE","TEMPERATURE+WATER","TEMPERATURE+WHAT","TEMPERATURE+WHY"],chip:["What temperature is safe?","الحرارة الآمنة كام؟"],
  en:[
-  "Tilapia does well between 24 and 28 °C. Above 28 °C our dataset marks the hour as at risk.",
+  "28 °C is the line in our dataset: above it, the hour is marked at risk. The FAO puts the range Nile tilapia prefer higher, at 31 to 36 °C.",
   "Fish are cold-blooded—they cannot warm or cool themselves. Hot water pushes up their oxygen demand at the exact moment water holds less oxygen.",
-  "The sweet spot for Nile tilapia is roughly 24–28 °C. Past 28 °C thermal stress kicks in and oxygen drops."
+  "Two different numbers. 28 °C is the label line in our data. The FAO lists 31 to 36 °C as preferred by Nile tilapia and 42 °C as lethal. So 28 is an early line for us, not a deadly limit."
  ],
  ar:[
-  "البلطي مرتاح بين 24 و28 درجة. فوق 28 البيانات عندنا بتعتبر الساعة دي خطر.",
+  "28 ده خط الداتا بتاعتنا: فوقه الساعة بتتسمّى خطر. منظمة الفاو بتقول البلطي النيلي بيفضّل أعلى من كده، من 31 لـ36.",
   "السمك ميعرفش يدفّي نفسه أو يبرّدها. المية السخنة بتخليه محتاج أكسجين أكتر في نفس الوقت اللي المية فيه بتشيل أكسجين أقل.",
-  "النطاق المثالي للبلطي النيلي تقريبًا 24 لـ28 درجة. فوق 28 يبدأ الإجهاد الحراري والأكسجين يقل."
+  "دول رقمين مختلفين. 28 هو حد التسمية في الداتا عندنا. والفاو بتقول البلطي النيلي بيفضّل من 31 لـ36، والمميت 42. يعني 28 خط بدري لينا، مش حد موت."
  ],
  jen:["I prefer 26. With a little shade.","26.8 degrees is peak spa weather."],
  jar:["أنا شخصيًا بحب 26 ومعاها شوية ضل.","26.8 درجة ده جو مصيف مثالي."]},
@@ -238,15 +238,15 @@ export const ANSWERS = [
 {id:"foursensors",k:["SENSOR+FOUR","SENSOR+WHY","SENSOR","SENSOR+WHAT","SENSOR+HOWMANY"],chip:["Why these four sensors?","ليه الأربع حساسات دول؟"],
  en:[
   "Temperature, dissolved oxygen, pH, and turbidity. One device can read all four straight from the pond every hour without a lab.",
-  "Four, because they are continuous, practical in-pond probes. The other 24 columns in the dataset were duplicates, lab measurements, or leaked the answer.",
+  "Four, because they are continuous, practical in-pond probes. The other 24 columns were unclear, constant, not needed, or leaked the answer.",
   "They are the pond's four vital signs: heat, breath, balance, and clarity."
  ],
  ar:[
   "الحرارة والأكسجين والحموضة والعكارة. الجهاز يقدر يقيسهم كلهم من الحوض على طول من غير معمل.",
-  "أربعة لأنهم بيتقاسوا من المية مباشرة وبشكل مستمر. باقي الـ24 عمود كانوا مكررين أو محتاجين معمل أو كاشفين الإجابة.",
+  "أربعة لأنهم بيتقاسوا من المية مباشرة وبشكل مستمر. باقي الـ24 عمود كانوا مش واضحين أو ثابتين أو مش محتاجينهم أو كاشفين الإجابة.",
   "دول العلامات الحيوية الأربعة للحوض: الحرارة، النفس، التوازن، والصفاء."
  ],
- more:["In our data temperature decides the current state, and pH carries 92.3% of the feature importance in the survival model.","في بياناتنا الحرارة هي اللي بتحدد الحالة دلوقتي، والحموضة عليها 92.3% من الأهمية في موديل تقدير البقاء."]},
+ more:["In our data temperature decides the current state, and pH carries 92.3% of the feature importance in the survival decision tree.","في بياناتنا الحرارة هي اللي بتحدد الحالة دلوقتي، والحموضة عليها 92.3% من الأهمية في شجرة تقدير البقاء."]},
 
 {id:"ammonia",k:["AMMONIA","AMMONIA+WHY"],chip:["Why not ammonia?","ليه مقستوش الأمونيا؟"],
  en:[
@@ -271,11 +271,11 @@ export const ANSWERS = [
 {id:"waterquality",k:["WATER+QUALITY","WATER","QUALITY"],
  en:[
   "Water quality here comes down to four numbers: temperature, dissolved oxygen, pH, and turbidity. Together they tell you whether the fish are thriving or stressed.",
-  "For us, good water means 24–28 °C, oxygen above 5 mg/L, pH between 6.8 and 8.5, and turbidity below 4 NTU."
+  "For us, good water means up to 28 °C as in our data, oxygen above 5 mg/L, pH between 6.8 and 8.5, and turbidity below 4 NTU."
  ],
  ar:[
   "جودة المية عندنا أربع أرقام: الحرارة والأكسجين والحموضة والعكارة. مع بعض بيقولوا السمك مرتاح ولا في إجهاد.",
-  "بالنسبة لنا المية الحلوة يعني حرارة 24–28، وأكسجين فوق 5، وحموضة بين 6.8 و8.5، وعكارة تحت 4 NTU."
+  "بالنسبة لنا المية الحلوة يعني حرارة لحد 28 زي الداتا عندنا، وأكسجين فوق 5، وحموضة بين 6.8 و8.5، وعكارة تحت 4 NTU."
  ]},
 
 {id:"survival",k:["SURVIVAL","SURVIVAL+WHAT"],
@@ -315,40 +315,40 @@ export const ANSWERS = [
 // ===== data
 {id:"dataset",k:["DATA","DATA+WHAT","DATA+HOWMANY"],chip:["Where is the data from?","البيانات منين؟"],
  en:[
-  "4,383 hourly readings from January to July 2024, taken from a public dataset on Kaggle.",
-  "A public Kaggle aquaculture dataset: one row per hour across roughly six months, starting with 28 columns before we cleaned it down to 4 clean sensor inputs.",
-  "Six months of hourly pond logs—4,383 rows total, 0 missing values, 705 risky hours (about 16%)."
+  "4,383 hourly rows from January to July 2024, from a public dataset on Kaggle. It comes from a tilapia farm in Montería, Colombia.",
+  "We got it from Kaggle. Baena-Navarro and colleagues first published it on Mendeley Data. Each month has one level, and the hours between months are filled in. So 4,383 rows hold 360 different readings.",
+  "One row per hour for six months: 4,383 rows, 0 missing values, 360 different readings and 705 risky hours (about 16%)."
  ],
  ar:[
-  "4383 قراءة، كل ساعة قراءة، من يناير ليوليو 2024، من بيانات منشورة على كاجل.",
-  "بيانات عامة من كاجل: صف لكل ساعة، حوالي ست شهور، و28 عمود قبل ما ننضّفهم لأربع حساسات بس.",
-  "ست شهور قراءات بالساعة—4383 صف، صفر قيم ناقصة، ومنهم 705 ساعة خطر (حوالي 16%)."
+  "4383 صف، صف لكل ساعة، من يناير ليوليو 2024. جبناها من Kaggle، وهي من مزرعة بلطي في مونتيريا في كولومبيا.",
+  "جبناها من Kaggle، وأصحابها باحثين في كولومبيا نشروها على Mendeley Data. كل شهر ليه مستوى واحد، والساعات بين الشهور متملية. يعني 4383 صف فيهم 360 قراءة مختلفة.",
+  "صف لكل ساعة في ست شهور: 4383 صف، صفر قيم ناقصة، 360 قراءة مختلفة، ومنهم 705 ساعة خطر (حوالي 16%)."
  ],
  more:["705 of those hours are marked at risk, about 16%. That is why accuracy alone is not enough, and we look closely at recall and missed cases.","منهم 705 ساعة متصنفة خطر، يعني حوالي 16%. عشان كده الدقة لوحدها مش كفاية، وبنبص كمان على الـRecall والحالات اللي فاتت."]},
 
 {id:"source",k:["SOURCE","SOURCE+DATA","DATA+WHERE","DATA+FIELD"],
  en:[
-  "It is public data from Kaggle. We did not collect it ourselves, and we state that openly. Collecting our own Egyptian pond dataset is the next step.",
-  "Public Kaggle dataset for training and proof of concept. Being honest about the source is part of good science—our own farm trial comes next."
+  "We got it from Kaggle. The original authors are Baena-Navarro, Carriazo-Regino and Torres-Hoyos, who published it on Mendeley Data, from Montería in Colombia. We did not collect it ourselves. Collecting our own from an Egyptian pond is the next step.",
+  "A public dataset from Colombia, used for training and proof of concept. Being honest about the source is part of good science. Our own farm trial comes next."
  ],
  ar:[
-  "دي بيانات عامة من كاجل. إحنا مجمعناهاش بنفسنا وبنقول كده بصراحة. جمع بيانات من مزرعة مصرية هو الخطوة الجاية.",
-  "بيانات عامة من كاجل لإثبات الفكرة والتدريب. الصراحة في مصدر البيانات جزء من الأمانة العلمية، وتجربتنا الميدانية جاية بعدها."
+  "جبناها من Kaggle، وأصحابها الأصليين باحثين في كولومبيا نشروها على Mendeley Data. إحنا مجمعناهاش بنفسنا وبنقول كده بصراحة. جمع بيانات من مزرعة مصرية هو الخطوة الجاية.",
+  "بيانات منشورة من كولومبيا لإثبات الفكرة والتدريب. الصراحة في مصدر البيانات جزء من الأمانة العلمية، وتجربتنا الميدانية جاية بعدها."
  ]},
 
 {id:"missing",k:["MISSING","MISSING+ROWS","MISSING+DATA"],
- en:["We checked thoroughly: zero missing values and zero duplicate rows across all 4,383 hours.","Not a single null or duplicate row in all 4,383 records—we double-checked before splitting."],
- ar:["راجعناها كويس: صفر قيم ناقصة وصفر صفوف مكررة في الـ4383 ساعة كلهم.","مفيش ولا قيمة فاضية ولا صف مكرر في الجدول كله—واتأكدنا مرتين قبل التقسيم."],
- jen:["Suspiciously clean, so we checked twice."],jar:["كانت نضيفة لدرجة إننا راجعنا مرتين."]},
+ en:["Zero missing values. But 4,023 of the 4,383 rows repeat an earlier reading. The time column hides it, so a normal duplicate check says zero.","Not one empty cell. The repeats are the real story: only 360 readings are different. We found that when we compared the four sensors without the time."],
+ ar:["صفر قيم ناقصة. بس 4023 صف من الـ4383 بيكرروا قراءة قبلهم. عمود الوقت مخبّي ده، فالفحص العادي بيقول صفر.","مفيش ولا خانة فاضية. الحكاية في التكرار: القراءات المختلفة 360 بس. لقيناها لما قارنّا الأربع حساسات من غير الوقت."],
+ jen:["Suspiciously tidy, so we checked twice."],jar:["كانت نضيفة لدرجة إننا راجعنا مرتين."]},
 
 {id:"columns",k:["COLUMNS","COLUMNS+REMOVE","COLUMNS+WHY","REMOVE","COLUMNS+HOWMANY"],chip:["Why remove 24 columns?","ليه شلتوا 24 عمود؟"],
  en:[
-  "We went from 28 columns down to 4. We removed duplicates, a constant alert column, lab-only measurements, and one column that leaked the answer.",
-  "A real pond device cannot run a chemistry lab every hour—so we dropped lab columns, constants, copies, and the leaking Thermal Risk Index, keeping only 4 live probe inputs."
+  "We went from 28 columns down to 4. We left out the unclear ones, a constant alert column, columns we did not need, and one that leaked the answer.",
+  "A real pond device cannot run a chemistry lab every hour—so we dropped unclear columns, constants, and the leaking Thermal Risk Index, keeping only 4 live probe inputs."
  ],
  ar:[
-  "بدأنا بـ28 عمود ووصلنا لأربعة. شلنا المكرر، وتنبيه ثابت مبيتغيرش، وقيم محتاجة معمل، وعمود كان كاشف الإجابة.",
-  "الجهاز في الحوض مش معمل كيميا—فشلنا أعمدة المعمل والثوابت والمكرر ومؤشر الخطر اللي بيسرّب الإجابة، وسبنا الأربع حساسات بس."
+  "بدأنا بـ28 عمود ووصلنا لأربعة. سبنا برّه الأعمدة اللي معناها مش واضح، وتنبيه ثابت مبيتغيرش، وأعمدة مش محتاجينها، وعمود كان كاشف الإجابة.",
+  "الجهاز في الحوض مش معمل كيميا—فشلنا الأعمدة المش واضحة والثوابت ومؤشر الخطر اللي بيسرّب الإجابة، وسبنا الأربع حساسات بس."
  ]},
 
 {id:"leakage",k:["LEAK","LEAK+DATA","RISKINDEX","LEAK+WHAT"],chip:["What is data leakage?","يعني إيه تسريب بيانات؟"],
@@ -367,12 +367,12 @@ export const ANSWERS = [
 
 {id:"cleaning",k:["CLEAN","CLEAN+DATA"],
  en:[
-  "Three clear steps: drop leaking, duplicate, and non-sensor columns; fit StandardScaler on training rows only; and keep a stratified 20% holdout set untouched for testing.",
-  "Audit for nulls/duplicates (zero), strip 28 columns down to 4 real sensors, scale strictly on train data, and split 80/20 with stratification."
+  "Three clear steps: drop leaking, unclear and non-sensor columns; fit StandardScaler on the training rows only; and keep a stratified 20% for the test.",
+  "Check for missing values (zero), count the different readings (360), go from 28 columns to 4 sensors, and split 80/20 with stratification."
  ],
  ar:[
-  "تلات خطوات واضحة: نشيل اللي بيسرّب أو مكرر ومش حساس، نوحّد المقياس على بيانات التدريب بس، ونسيب 20% متوازنة للاختبار.",
-  "فحص الناقص والمكرر (طلع صفر)، تقليل الـ28 عمود لأربع حساسات حقيقية، توحيد المقياس على التدريب بس، وتقسيم 80/20."
+  "تلات خطوات واضحة: نشيل اللي بيسرّب أو مش واضح أو مش حساس، نوحّد المقياس على بيانات التدريب بس، ونسيب 20% متوازنة للاختبار.",
+  "فحص الناقص (طلع صفر)، عدّ القراءات المختلفة (360)، تقليل الـ28 عمود لأربع حساسات، توحيد المقياس على التدريب بس، وتقسيم 80/20."
  ]},
 
 {id:"scaling",k:["SCALE","SCALE+WHY","SCALE+WHAT"],
@@ -384,18 +384,18 @@ export const ANSWERS = [
   "الحرارة حوالي 27 والعكارة حوالي 3. الـStandardScaler بيحطهم على مقياس واحد عشان الموديلات الخطية تقارن بعدل. الشجر مش محتاجه.",
   "توحيد المقياس بيخلّي الأرقام الكبيرة صوتها ميعلاش على الصغيرة في الموديلات الخطية. وبنحسبه على بيانات التدريب بس عشان ميبقاش فيه تسريب."
  ],
- more:["We fit the scaler on the training rows only, then transform the test rows with those exact parameters, keeping the test set completely unseen.","حسبنا التوحيد من بيانات التدريب بس، وطبقناه على الاختبار، عشان بيانات الاختبار تفضل مستخبية تمامًا."]},
+ more:["We fit the scaler on the training rows only, then transform the test rows with those exact parameters, so the scale never peeks at the test.","حسبنا التوحيد من بيانات التدريب بس، وطبقناه على الاختبار، عشان المقياس ميتحسبش من بيانات الاختبار."]},
 
 {id:"split",k:["EIGHTY","EIGHTY+WHY","EIGHTY+SPLIT","SPLIT","SPLIT+DATA","SPLIT+WHY","SPLIT+HOW"],chip:["How did you split the data?","قسمتوا البيانات إزاي؟"],
  en:[
   "80% to train, 20% to test—stratified so both splits have the exact same 16% share of risky hours. If you cut purely by date, the final stretch has zero risky hours at all.",
-  "We kept 877 hours hidden for testing, including 141 risky hours. Stratification ensured the test set actually tests danger detection."
+  "We kept 877 rows for the test, including 141 risky ones. Most of them also repeat in training, so this split checks the code. A new season is the real exam."
  ],
  ar:[
   "80% للتدريب و20% للاختبار، بتقسيم طبقي يحافظ على نفس نسبة ساعات الخطر (16%) في الاتنين. لو قسمنا بالتاريخ آخر فترة مفيهاش ولا ساعة خطر.",
-  "سبنا 877 ساعة مستخبية للاختبار، منهم 141 ساعة خطر، عشان الاختبار يكون فيه حالات خطر بجد."
+  "سبنا 877 صف للاختبار، منهم 141 ساعة خطر. معظمهم متكرر في التدريب، فالتقسيم ده بيختبر الكود. الامتحان الحقيقي موسم جديد."
  ],
- more:["The honest limit: neighbouring hours look alike, so a stratified random split is easier than testing on a brand-new summer. A blocked time split and real farm trial are the true exam.","الحد الصريح: الساعات اللي جنب بعض شبه بعض، فالتقسيم العشوائي الطبقي أسهل من صيف جديد. الاختبار الحقيقي هو التقسيم الزمني والتجربة الميدانية."]},
+ more:["The honest limit: 792 of the 877 test rows repeat training rows, so a random split is much easier than testing on a brand-new summer. A blocked time split and real farm trial are the true exam.","الحد الصريح: 792 صف من الـ877 متكررين في التدريب، فالتقسيم العشوائي أسهل بكتير من صيف جديد. الاختبار الحقيقي هو التقسيم الزمني والتجربة الميدانية."]},
 
 {id:"drift",k:["DRIFT","DRIFT+MODEL","DRIFT+DATA","DRIFT+FARM"],
  en:[
@@ -457,11 +457,11 @@ export const ANSWERS = [
 
 {id:"linear",k:["LINEAR","LINEAR+DIFF"],
  en:[
-  "We built linear and logistic regression models first as honest baselines. Trees beat them cleanly because biological safety thresholds behave like sharp steps, not straight lines.",
+  "We tried logistic regression as the simple baseline for the current state. It reached 99.77% and missed 2 of the 141 risky rows. The tree missed none, because the label is a sharp step at 28 °C.",
   "A straight line struggles with rules like 'safe between 6.8 and 8.5, stressed on BOTH sides'. Trees capture non-linear boundaries naturally."
  ],
  ar:[
-  "جرّبنا الموديلات الخطية واللوجستيك الأول كمرجع للمقارنة. الشجر تفوّق لأن حدود أمان السمك عتبات مش خطوط مستقيمة.",
+  "جرّبنا Logistic Regression كمرجع بسيط للحالة دلوقتي. جاب 99.77% وفوّت 2 من الـ141 ساعة خطر. الشجرة مفوّتتش حاجة، لأن التسمية خط حاد عند 28.",
   "الخط المستقيم مبيفهمش بسهولة «آمن في النص وخطر لو علي أو نزل»، لكن الشجر بيلقط الحدود غير الخطية بطبيعته."
  ]},
 
@@ -497,26 +497,26 @@ export const ANSWERS = [
 
 {id:"accuracy",k:["ACCURACY","ACCURACY+MODEL","ACCURACY+HOWMANY","ACCURACY+WHAT"],chip:["How accurate is it?","الدقة كام؟"],
  en:[
-  "On 877 hidden test hours: current state reached 100%, survival rate achieved R² = 0.9999, and the three-hour warning hit 99.89% accuracy.",
+  "On 877 test rows: current state 100%, survival R² = 0.9999, and the three-hour warning 99.89%. Most of those rows also repeat in training, so this is not field accuracy.",
   "The three-hour forecaster caught all 141 risky hours in the test set (100% recall), with only 1 false alarm (99.30% precision).",
-  "Strong numbers on this benchmark—and we always add the honest caveat: real-farm data will be noisier, so we will re-measure from scratch in a field trial."
+  "These numbers say the system works from end to end. On a real farm the data will be noisier, so we will measure again from scratch in a field trial."
  ],
  ar:[
-  "على 877 ساعة اختبار مستخبية: الحالة الحالية 100%، ونسبة البقاء معامل التحديد R² = 0.9999، وتحذير التلات ساعات 99.89%.",
+  "على 877 صف اختبار: الحالة الحالية 100%، ونسبة البقاء R² = 0.9999، وتحذير التلات ساعات 99.89%. معظم الصفوف دي متكررة في التدريب، فدي مش دقة مزرعة.",
   "موديل التلات ساعات لقط الـ141 ساعة خطر كلهم (Recall 100%)، مع إنذار كاذب واحد بس (Precision 99.30%).",
-  "نتايج قوية جدًا على البيانات دي—ودايمًا بنقول بصراحة إن المزرعة الحقيقية هتكون أصعب وهنقيس عليها من الأول."
+  "الأرقام دي بتقول إن النظام شغّال من أوله لآخره. المزرعة الحقيقية هتكون أصعب وهنقيس عليها من الأول."
  ],
- more:["These metrics belong strictly to this Kaggle dataset. On a live Egyptian farm we expect messier sensor noise and will measure warning lead time and daily false alarms fresh.","الأرقام دي تخص بيانات كاجل دي بس. في مزرعة مصرية حقيقية هيبقى فيه تشويش أكتر وهنقيس وقت الإنذار والإنذارات الكاذبة من جديد."]},
+ more:["These metrics belong strictly to this public dataset. On a live Egyptian farm we expect messier sensor noise and will measure warning lead time and daily false alarms fresh.","الأرقام دي تخص الداتا المنشورة دي بس. في مزرعة مصرية حقيقية هيبقى فيه تشويش أكتر وهنقيس وقت الإنذار والإنذارات الكاذبة من جديد."]},
 
 {id:"hundred",k:["HUNDRED+ACCURACY","HUNDRED+WHY","HUNDRED","OVERFIT","OVERFIT+MODEL","HUNDRED+MODEL"],chip:["Is 100% suspicious?","الـ100% دي مش غريبة؟"],
  en:[
   "Fair doubt! In this dataset, 'at risk' is defined directly by water above 28 °C. The decision tree discovered that exact threshold, so 100% is expected—not magic and not cheating.",
-  "It is not memorizing: those 877 test hours were strictly held out. The high score happens because the dataset's risk rule is clean and threshold-based, whereas a real farm will be messier.",
-  "Always be skeptical of 100% in ML! We checked for leakage, removed the Thermal Risk Index, and confirmed why it hits 100%: a deterministic temperature boundary in the Kaggle labels."
+  "Two reasons. The label is one simple rule, and 792 of the 877 test rows also appear in training because the file repeats its readings. So 100% checks our code. A real farm will be messier.",
+  "Always be skeptical of 100% in ML! We checked for leakage, removed the Thermal Risk Index, and confirmed why it hits 100%: a deterministic temperature boundary in the dataset's labels."
  ],
  ar:[
   "عندك حق تشك! «خطر» في البيانات دي معناها ببساطة حرارة فوق 28 درجة. الشجرة لقت الخط ده بالظبط، فالـ100% متوقعة مش سحر ولا غش.",
-  "ده مش حفظ؛ ساعات الاختبار الـ877 كانت مستخبية تمامًا. بس قاعدة التصنيف في البيانات دي نفسها واضحة وبسيطة، والمزرعة الحقيقية هتبقى أعقد.",
+  "سببين. التسمية قاعدة واحدة بسيطة، و792 صف من الـ877 متكررين في التدريب لأن الملف بيكرر قراءاته. فالـ100% بتختبر الكود بتاعنا، والمزرعة الحقيقية هتبقى أعقد.",
   "في تعلم الآلة لازم دايمًا نشك في الـ100%! راجعنا التسريب وشلنا مؤشر الخطر الحراري، واتأكدنا إن السبب هو إن التسمية في الداتا مبنية على عتبة حرارة واضحة."
  ],
  jen:["I like you. You ask like a reviewer.","Bonus points for healthy skepticism!"],
@@ -525,11 +525,11 @@ export const ANSWERS = [
 {id:"mistakes",k:["WRONG","WRONG+MODEL","WRONG+ALERT","WRONG+HOWMANY"],
  en:[
   "In the test set: zero missed risks (0 false negatives) and just 1 false alarm from the three-hour model. Missing a real crisis kills fish, so recall is what we protect most.",
-  "One false alarm out of 877 hours, and zero missed dangerous hours. A false alarm wastes five minutes; a missed risk costs a whole harvest."
+  "One false alarm in the test, and zero missed dangerous rows. A false alarm wastes five minutes; a missed risk costs a whole harvest."
  ],
  ar:[
   "في الاختبار: صفر حالات خطر فاتت، وإنذار كاذب واحد من موديل التلات ساعات. الغلطة الغالية هي إن الخطر يفوتك لأن السمك هيموت، فدي اللي بنركز عليها.",
-  "إنذار كاذب واحد من 877 ساعة، وصفر خطر فات. الإنذار الكاذب يكلفك خمس دقايق مراجعة، لكن الخطر اللي يفوت يكلفك المحصول كله."
+  "إنذار كاذب واحد في الاختبار، وصفر خطر فات. الإنذار الكاذب يكلفك خمس دقايق مراجعة، لكن الخطر اللي يفوت يكلفك المحصول كله."
  ]},
 
 {id:"forecast",k:["FORECAST","FORECAST+HOW","THREE+ROWS","THREE+ROWS+WHY","FORECAST+WHY","FORECAST+THREE"],chip:["How can it see three hours ahead?","بيعرف قبلها بتلات ساعات إزاي؟"],
@@ -543,7 +543,7 @@ export const ANSWERS = [
   "النزول له شكل قبل ما يوصل. وقت التدريب ربطنا كل ساعة ومعدل تغيرها باللي حصل فعليًا بعدها بتلات ساعات باستخدام shift(−3).",
   "زي ما بتشوف السحاب بيتجمع بسرعة: لما نجمع القراءة الحالية مع اتجاه تغيّرها في آخر ساعة، الغابة بتلقط الخطر قبل ما يوصل."
  ],
- more:["Three hours is the sweet spot: long enough for a farmer to wake up, turn on aerators, or exchange water, and short enough that physics stays predictable.","تلات ساعات هي المعادلة الذهبية: وقت يكفي المزارع يصحى ويشغّل البدّالات أو يغيّر مية، وقصير كفاية إن التوقّع يفضل دقيق."],
+ more:["Three hours is the sweet spot: long enough for a farmer to wake up, turn on aerators, or exchange water, and short enough to forecast. One honest limit: the file holds a single risk episode, so this model most needs a field test.","تلات ساعات مدة مناسبة: وقت يكفي المزارع يصحى ويشغّل البدّالات أو يغيّر مية، وقصير كفاية نتوقّعه. والحد الصريح: الملف فيه فترة خطر واحدة بس، فالموديل ده أكتر واحد محتاج تجربة ميدانية."],
  jen:["No crystal ball. I checked.","Pure pandas, zero fortune-telling."],
  jar:["ومفيش بلورة سحرية، أنا دورت.","كله رياضيات وبيانات، مفيش قراءة فنجان."]},
 
@@ -559,12 +559,12 @@ export const ANSWERS = [
 
 {id:"importance",k:["IMPORTANCE","IMPORTANCE+COLUMNS","IMPORTANCE+SENSOR","BEST+SENSOR","IMPORTANCE+PH"],chip:["Which sensor matters most?","أهم حساس مين؟"],
  en:[
-  "It depends on the question. For current risk status, temperature does the heavy lifting. For the survival estimate, pH carries 92.3% of the feature importance in the forest.",
-  "Important distinction: 92.3% is how strongly the survival model relied on pH—it is feature importance, not the fish survival rate itself."
+  "It depends on the question. For current risk status, temperature does the heavy lifting. For the survival estimate, pH carries 92.3% of the feature importance in the decision tree we inspected.",
+  "Important distinction: 92.3% is how strongly the survival tree relied on pH—it is feature importance, not the fish survival rate itself."
  ],
  ar:[
-  "حسب السؤال. للحالة دلوقتي الحرارة هي الأساس. ولنسبة البقاء الحموضة عليها 92.3% من أهمية الخصائص في الغابة.",
-  "ملحوظة مهمة: الـ92.3% دي قد إيه موديل البقاء اعتمد على الحموضة في قراره—مش نسبة بقاء السمك."
+  "حسب السؤال. للحالة دلوقتي الحرارة هي الأساس. ولنسبة البقاء الحموضة عليها 92.3% من أهمية الخصائص في شجرة القرار اللي فحصناها.",
+  "ملحوظة مهمة: الـ92.3% دي قد إيه شجرة البقاء اعتمدت على الحموضة في قرارها—مش نسبة بقاء السمك."
  ]},
 
 {id:"correlation",k:["CORRELATION","CORRELATION+TURBIDITY","CORRELATION+WHAT"],
@@ -600,12 +600,12 @@ export const ANSWERS = [
 
 {id:"code",k:["CODE","CODE+HOW","CODE+WHAT"],
  en:[
-  "Fourteen short steps: load, clean, split, train, test, explain and save. The ninth step builds the three-hour target by pairing each hour with what happened three hours later.",
-  "The entire ML pipeline is reproducible end-to-end in 14 readable Python steps using pandas and scikit-learn—you can see the summary in AI Lab."
+  "Sixteen short steps: load, clean, split, train, test, explain, save, and check the scores again. The ninth step builds the three-hour target by pairing each hour with what happened three hours later.",
+  "The entire ML pipeline is reproducible end-to-end in 16 readable Python steps using pandas and scikit-learn—you can see the summary in AI Lab."
  ],
  ar:[
-  "14 خطوة صغيرة: نحمّل، ننضّف، نقسّم، ندرّب، نختبر، نشرح ونحفظ. التاسعة هي اللي بتبني إجابة التلات ساعات بربط كل ساعة باللي حصل بعدها بتلات ساعات.",
-  "خط الشغل كله مكتوب في 14 خطوة بايثون واضحة بـpandas وscikit-learn—وتقدر تشوف ملخصها في AI Lab."
+  "16 خطوة صغيرة: نحمّل، ننضّف، نقسّم، ندرّب، نختبر، نشرح، نحفظ، ونراجع النتيجة. التاسعة هي اللي بتبني إجابة التلات ساعات بربط كل ساعة باللي حصل بعدها بتلات ساعات.",
+  "خط الشغل كله مكتوب في 16 خطوة بايثون واضحة بـpandas وscikit-learn—وتقدر تشوف ملخصها في AI Lab."
  ]},
 
 // ===== product, 3D & site features
@@ -798,22 +798,22 @@ export const ANSWERS = [
 
 {id:"field",k:["FIELD","FIELD+PROJECT","FIELD+FARM","FIELD+DEVICE","FIELD+DEVICE+FARM","FIELD+FARM+FISH","FIELD+WHEN"],chip:["Was it tested on a real farm?","اتجرّب في مزرعة حقيقية؟"],
  en:[
-  "Not yet, and we say that upfront. Everything so far is validated on 4,383 recorded hours. The next step is a shadow monitoring trial on one real farm where the farmer stays 100% in control.",
+  "Not yet, and we say that upfront. Everything so far is tested on a public file of 4,383 hourly rows. The next step is a shadow monitoring trial on one real farm where the farmer stays 100% in control.",
   "No live farm deployment yet—first comes one calibrated prototype watching a real pond silently through summer while we measure warning lead time and false-alarm rate."
  ],
  ar:[
-  "لسه، وبنقولها بصراحة. كل اختباراتنا لحد دلوقتي على 4383 ساعة متسجلة. الخطوة الجاية تجربة مراقبة صامتة في مزرعة حقيقية، والمزارع هو صاحب القرار.",
+  "لسه، وبنقولها بصراحة. كل اختباراتنا لحد دلوقتي على ملف منشور فيه 4383 صف. الخطوة الجاية تجربة مراقبة صامتة في مزرعة حقيقية، والمزارع هو صاحب القرار.",
   "لسه متنفّذش في مزرعة فعلية—المرحلة الجاية هي أول جهاز متعاير يراقب حوض حقيقي طول الصيف عشان نقيس دقة التحذير في الواقع."
  ],
  more:["We will measure two hard numbers in the trial: how early warnings arrive before stress hits, and how many false alarms happen per week.","هنقيس رقمين مهمين في التجربة: التحذير وصل بدري قد إيه قبل الإجهاد، وكام إنذار كاذب حصل في الأسبوع."]},
 
 {id:"limits",k:["LIMIT","LIMIT+PROJECT","PROBLEM+PROJECT","LIMIT+MODEL"],chip:["What are the limits?","إيه عيوب المشروع؟"],
  en:[
-  "Three honest limits: the dataset is public from Kaggle (not our own Egyptian farm yet), the dataset's risk label is a simple 28 °C threshold, and AP-R2 is still a design awaiting physical fabrication.",
+  "Three honest limits: the data is public and holds only 360 different readings (not our own Egyptian farm yet), the dataset's risk label is a simple 28 °C threshold, and AP-R2 is still a design awaiting physical fabrication.",
   "We never hide our gaps: public training data, random stratified split instead of multi-season time split, no ammonia probe in v1, and hardware still at CAD/PCB design stage."
  ],
  ar:[
-  "تلات حدود بصراحة: البيانات عامة من كاجل مش من مزرعة مصرية لسه، وتعريف الخطر في الداتا بسيط (فوق 28 درجة)، والجهاز لسه تصميم متصنّعش.",
+  "تلات حدود بصراحة: البيانات عامة وفيها 360 قراءة مختلفة بس، ومش من مزرعة مصرية لسه، وتعريف الخطر في الداتا بسيط (فوق 28 درجة)، والجهاز لسه تصميم متصنّعش.",
   "مبنخبّيش العيوب: البيانات عامة، والتقسيم طبقي مش عبر مواسم مختلفة، ومفيش حساس أمونيا في النسخة الأولى، والهاردوير لسه في مرحلة التصميم."
  ],
  more:["None of these breaks the concept—every single one is directly addressed by our planned single-pond field trial.","ولا واحد من دول يوقف الفكرة—والتلاتة هم بالظبط السبب اللي عشانهم هنعمل التجربة الميدانية."]},
@@ -894,17 +894,17 @@ export const ANSWERS = [
  ar:["حاضر! تعالى ورايا—هلف معاك على واجهة الحوض الـ3D خطوة بخطوة وبشويش."]},
 
 {id:"game",k:["GAME","GAME+WHAT"],chip:["Is there a game?","فيه لعبة؟"],pose:"cheer",go:"#ai-game",
- en:["Yes! Five real ponds, and you try to guess what our trained model predicts. Let us jump right to it!"],
- ar:["أيوه! خمس أحواض حقيقية، وإنت تخمّن الموديل هيقول إيه. يلا نروح لها حالًا!"]},
+ en:["Yes! Five ponds with made-up readings, and you try to guess what our trained model predicts. Let us jump right to it!"],
+ ar:["أيوه! خمس أحواض بقراءات عشوائية، وإنت تخمّن الموديل هيقول إيه. يلا نروح لها حالًا!"]},
 
 {id:"graphics",k:["GRAPHICS","GRAPHICS+SOFTWARE","GRAPHICS+LIVE","GRAPHICS+SOFTWARE+WHY","GRAPHICS+HOW","GRAPHICS+WHAT","GRAPHICS+PROBLEM","GRAPHICS+PHONE"],chip:["The 3D is slow, what do I do?","الـ3D تقيل، أعمل إيه؟"],
  en:[
-  "Open Graphics from the top bar. There are 10 tuned levels with the exact same lighting—levels 6 and 7 are a sweet spot for smooth 50–60 fps on phones, lower levels 1–4 are extra light, or leave Auto on!",
-  "Tap the Graphics icon at the top right: turn on Auto so it adapts smoothly to your device, or pick level 6–7 on phones for crisp visuals at high FPS."
+  "Open Graphics from the top bar. There are 10 levels and the site starts on 6. Lower levels are lighter for weak phones, higher ones add light and reflections. If it feels slow, go down one level.",
+  "Tap the Graphics icon at the top right and move the slider. Levels 5–8 switch at once without reloading, and 1–4 are the lightest."
  ],
  ar:[
-  "افتح زرار Graphics فوق على اليمين. فيه 10 درجات مظبوطة بنفس الإضاءة—المستوى 6 و7 ممتازين على الموبايل بـ50–60 فريم، والدرجات 1–4 خفيفة جدًا للأجهزة الضعيفة، أو سيب Auto شغال!",
-  "دوس على أيقونة الجرافيك فوق: فعّل Auto يظبط الدقة لوحده، أو اختار 6 أو 7 على الموبايل لأحسن توازن بين الجمال والسرعة."
+  "افتح زرار Graphics فوق على اليمين. فيه 10 درجات والموقع بيبدأ على 6. الدرجات الأقل أخف للأجهزة الضعيفة، والأعلى فيها إضاءة وانعكاسات أكتر. لو تقيل، انزل درجة.",
+  "دوس على أيقونة الجرافيك فوق وحرّك المؤشر. من 5 لـ8 بيتغيروا فورًا من غير تحميل، ومن 1 لـ4 هم الأخف."
  ]},
 
 {id:"privacy",k:["STORE","STORE+DATA","STORE+YOU"],
@@ -941,8 +941,8 @@ export const ANSWERS = [
  ]},
 
 {id:"often",k:["OFTEN","OFTEN+DEVICE","OFTEN+HOW"],
- en:["The dataset records one reading per hour, and our models match that hourly rhythm. In hardware, AP-R2 can sample every few minutes and aggregate clean hourly averages."],
- ar:["البيانات فيها قراءة كل ساعة والموديلات متدربة على الإيقاع ده. لكن الهاردوير يقدر يقيس كل كام دقيقة وياخد متوسط نضيف كل ساعة."]},
+ en:["The dataset has one row per hour, and our models match that hourly rhythm. In hardware, AP-R2 can sample every few minutes and aggregate clean hourly averages."],
+ ar:["البيانات فيها صف لكل ساعة والموديلات متدربة على الإيقاع ده. لكن الهاردوير يقدر يقيس كل كام دقيقة وياخد متوسط نضيف كل ساعة."]},
 
 {id:"broken",k:["BROKEN","BROKEN+SENSOR","BROKEN+DEVICE","SENSOR+WRONG"],
  en:["A broken or unplugged probe sends nonsense, and an ML model will blindly trust it. So the firmware needs sanity checks: out-of-range guards, flatline detection, and probe fault alerts."],
@@ -1001,16 +1001,16 @@ export const ANSWERS = [
  ar:["لأ، البيانات مش متوازنة: 705 ساعة بس من 4383 (حوالي 16%) خطر. عشان كده عملنا تقسيم طبقي، وزوّدنا وزن فئة الخطر في موديل التلات ساعات، وقيّمنا بالـRecall والـF1 مش بالدقة الخام بس."]},
 
 {id:"r2",k:["R2","R2+WHAT"],
- en:["R² measures how closely predicted numbers track the real values: 1.0 is a perfect match, 0.0 is no better than guessing the mean. Our survival forest reached 0.9999 on this dataset."],
- ar:["معامل التحديد R² بيقول الأرقام المتوقعة قريبة من الحقيقية قد إيه: 1 يعني تطابق تام، وصفر يعني زي ما تخمّن المتوسط. عندنا 0.9999 على البيانات دي."]},
+ en:["R² measures how closely predicted numbers track the real values: 1.0 is a perfect match, 0.0 is no better than guessing the mean. Our survival forest reached 0.9999 on a random split of repeated rows. With a whole month hidden it drops below zero, so we do not call it field accuracy."],
+ ar:["معامل التحديد R² بيقول الأرقام المتوقعة قريبة من الحقيقية قد إيه: 1 يعني تطابق تام، وصفر يعني زي ما تخمّن المتوسط. عندنا 0.9999 في تقسيم عشوائي لصفوف متكررة. لما خبّينا شهر كامل نزل تحت الصفر، فمش بنسمّيه دقة مزرعة."]},
 
 {id:"rmse",k:["RMSE","RMSE+WHAT"],
  en:["RMSE is the typical size of the prediction error in the same unit as the target (percentage points of survival). Smaller means tighter predictions."],
  ar:["الـRMSE هو حجم الغلط المعتاد بنفس وحدة الإجابة (نقاط مئوية في البقاء). كل ما صغر كان أحسن."]},
 
 {id:"precision",k:["PRECISION","PRECISION+WHAT"],
- en:["Precision asks: 'When the model sounded an alarm, how often was it truly dangerous?' Our 3-hour model hit 99.30%—just 1 false alarm in the entire 877-hour test."],
- ar:["الـPrecision بيسأل: «لما الموديل زمّر وقال خطر، كان صح كام مرة؟» عندنا 99.30%—إنذار كاذب واحد بس في الـ877 ساعة."]},
+ en:["Precision asks: 'When the model sounded an alarm, how often was it truly dangerous?' Our 3-hour model hit 99.30%—just 1 false alarm in the whole test."],
+ ar:["الـPrecision بيسأل: «لما الموديل زمّر وقال خطر، كان صح كام مرة؟» عندنا 99.30%—إنذار كاذب واحد بس في الاختبار كله."]},
 
 {id:"recall",k:["RECALL","RECALL+WHAT","RECALL+PRECISION","RECALL+PRECISION+DIFF"],
  en:["Recall asks: 'Out of all truly dangerous hours, how many did we catch?' We caught 141 out of 141 (100%). For fish farms, recall is king—a missed crisis kills the pond."],
@@ -1035,8 +1035,8 @@ export const ANSWERS = [
  ]},
 
 {id:"duration",k:["DURATION","DURATION+PROJECT","DURATION+PROJECT+HOWMANY"],
- en:["That one is for the team to tell! What I know by heart is the data span: six months of hourly readings, 4,383 hours total."],
- ar:["دي يجاوبها الفريق بنفسه! أنا أعرف مدة البيانات كويس: ست شهور قراءات بالساعة، 4383 ساعة."]},
+ en:["That one is for the team to tell! What I know by heart is the data span: six months, one row per hour, 4,383 rows."],
+ ar:["دي يجاوبها الفريق بنفسه! أنا أعرف مدة البيانات كويس: ست شهور، صف لكل ساعة، 4383 صف."]},
 
 {id:"aimade",k:["AI+PROJECT","AI+PROJECT+FEELING","AI+PROJECT+WHO","AI+PROJECT+CAN"],
  en:["That one is for the team to answer. What I can vouch for: all three ML models are genuinely trained on 4,383 rows in scikit-learn, and you can test their exact saved outputs right here in AI Lab!"],
@@ -1063,8 +1063,8 @@ export const ANSWERS = [
  ar:["الموقع وملفاته متاحين على GitHub:\ngithub.com/youssef2388/AquaPulse"]},
 
 {id:"references",k:["REFERENCES","REFERENCES+WHAT","REFERENCES+WHERE"],
- en:["Two core anchors: the public Kaggle aquaculture dataset (4,383 hourly rows) and the 2017 field survey of Egyptian tilapia summer mortality (113 farms, ~98,000 tonnes lost)."],
- ar:["مرجعين أساسيين: بيانات كاجل العامة (4383 ساعة)، ودراسة ميدانية سنة 2017 عن النفوق الصيفي في مزارع البلطي المصرية (113 مزرعة وحوالي 98 ألف طن)."]},
+ en:["Two core anchors: the public dataset from Kaggle, by Baena-Navarro et al. on Mendeley Data (4,383 hourly rows), and two field studies in Egypt: Fathi et al. 2017 (68 farms, about 98,000 tonnes lost) and Ali et al. 2020 (113 farms, 89 affected)."],
+ ar:["المراجع الأساسية: الداتا اللي جبناها من Kaggle، وأصلها على Mendeley Data من Baena-Navarro وزمايله (4383 صف)، ودراستين ميدانيتين في مصر: Fathi سنة 2017 (68 مزرعة وحوالي 98 ألف طن) وAli سنة 2020 (113 مزرعة، 89 منهم متضررة)."]},
 
 {id:"livefish",k:["FISH+HOWMANY","FISH+HOWMANY+FARM"],
  en:["In Live 3D there are 24 of us swimming in the tank. A real commercial pond holds thousands!"],
@@ -1256,8 +1256,8 @@ export const ANSWERS = [
 {id:"secret",k:["SECRET"],pose:"curious",en:["Psst: drag me anywhere on the page and I will perch there! And on Overview, try pressing keys 1–9."],ar:["سر بيني وبينك: اسحبني لأي مكان وهقعد فيه! وفي Overview جرّب الأرقام من 1 لـ9 على الكيبورد."]},
 {id:"favourite",k:["BEST+SLIDE","BEST+YOU"],en:["Live 3D, obviously—it literally has my swimming pool!"],ar:["Live 3D طبعًا—فيه حمام السباحة بتاعي!"]},
 {id:"phone",k:["PHONE","PHONE+HOW","PHONE+WHAT","PHONE+CAN"],
- en:["Yes, the whole site works smoothly on phones! Turn it sideways for a wider pond, and open Graphics (levels 6–7 or Auto) for silky 50–60 fps."],
- ar:["أيوه، الموقع كله شغال بسلاسة على الموبايل! اقلبه بالعرض تشوف الحوض أوسع، وافتح Graphics (مستوى 6–7 أو Auto) عشان تاخد 50–60 فريم ناعمين."]},
+ en:["Yes, the whole site works on phones! Turn it sideways for a wider pond, and if it feels slow, open Graphics and go down a level."],
+ ar:["أيوه، الموقع كله شغال على الموبايل! اقلبه بالعرض تشوف الحوض أوسع، ولو تقيل افتح Graphics وانزل درجة."]},
 
 // ===== tricks & settings
 {id:"jump",k:["JUMP"],pose:"leap",en:["Hop!","Boing!"],ar:["هوب!","نطّة عالية!"]},
